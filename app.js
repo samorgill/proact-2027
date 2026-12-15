@@ -7,6 +7,7 @@ import {
   journey,
   methodology,
   metrics,
+  origin,
   partners,
   pillars,
   proactPrinciples,
@@ -14,15 +15,17 @@ import {
   samKeynote,
   serviceAreas,
   vision,
+  workingAtProact,
 } from './content.js';
 
 const app = document.querySelector('#app');
 const count = chapters.length;
 const pad = (n) => String(n).padStart(2, '0');
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-const logo =
-  '<span class="brand"><img src="assets/proact-logo.png" alt="ProACT Partnership" width="600" height="155"></span>';
-const arrow = '<span aria-hidden="true">↗</span>';
+function brandLogo(onDark = false) {
+  const [colour, width, height] = onDark ? ['white', 7500, 3750] : ['blue', 5908, 1961];
+  return `<span class="brand"><img src="assets/logo_expatriate_advice_${colour}_text.svg" alt="ProACT Partnership Expatriate Advice" width="${width}" height="${height}"></span>`;
+}
 const frontier = {
   partners: { items: partners, caption: 'Overseas partnerships' },
   events: { items: events, caption: 'ProACT Events objectives' },
@@ -37,46 +40,46 @@ let notes = false;
 let started = Date.now();
 
 function header() {
-  return `<header class="topbar"><button class="brand-button" data-action="home" aria-label="Go to the home page">${logo}</button>
+  return `<header class="topbar"><button class="brand-button" data-action="home" aria-label="Go to the home page">${brandLogo()}</button>
     <nav aria-label="Main navigation">
       <button data-action="explore" ${mode === 'explore' ? 'aria-current="page"' : ''}>Explore the vision</button>
-      <button class="nav-present" data-action="present">Presentation mode ${arrow}</button>
+      <button class="nav-present" data-action="present">Present</button>
     </nav></header>`;
 }
 
 function footer() {
-  return `<footer><span>© PROACT PARTNERSHIP</span><span>INTERNAL STRATEGIC VISION · ${vision.year}</span>
-    <button data-action="home">BACK TO THE BEGINNING <span aria-hidden="true">↑</span></button></footer>`;
+  return `<footer><span>ProACT Partnership · Internal presentation</span>
+    <button data-action="home">Back to home</button></footer>`;
 }
 
 function home() {
+  const originIndex = chapters.findIndex(({ kind }) => kind === 'heritage');
   const chapterLinks = Object.keys(frontier)
     .map((kind) => {
       const chapterIndex = chapters.findIndex((chapter) => chapter.kind === kind);
-      return `<button data-chapter="${chapterIndex}"><strong>${chapters[chapterIndex].title}</strong>${arrow}</button>`;
+      return `<button data-chapter="${chapterIndex}">${chapters[chapterIndex].title}</button>`;
     })
     .join('');
   return `${header()}<main>
     <section class="hero">
       <div class="hero-photo" aria-hidden="true"></div>
       <div class="hero-copy">
-        <div class="eyebrow"><span></span> THE ${vision.year} STRATEGIC VISION</div>
+        <p class="eyebrow">Our plans for ${vision.year}</p>
         <h1>${vision.title}<span>.</span></h1>
         <p class="hero-theme">${vision.theme}</p>
         <p class="hero-intro">${vision.introduction}</p>
         <div class="hero-actions">
-          <button class="button primary" data-action="present">Begin the presentation ${arrow}</button>
-          <button class="text-link" data-action="explore">Explore the vision <span aria-hidden="true">↓</span></button>
+          <button class="button primary" data-action="present">Begin the presentation</button>
+          <button class="text-link" data-action="explore">Explore the vision</button>
         </div>
       </div>
     </section>
     <section class="intro">
-      <div class="eyebrow"><span></span> OUR AMBITION</div>
-      <h2>The first call<br><em>when life crosses borders.</em></h2>
-      <p>${vision.statement}</p>
+      <h2>${origin.headline}</h2>
+      <div><p>${origin.summary}</p><button class="text-link" data-chapter="${originIndex}">Read how ProACT began</button></div>
     </section>
     <section class="chapter-preview" aria-labelledby="strategy-anchors">
-      <h2 id="strategy-anchors">How we’ll get there</h2>
+      <h2 id="strategy-anchors">What we’re working on</h2>
       <div class="preview-grid">${chapterLinks}</div>
     </section>
   </main>${footer()}`;
@@ -116,7 +119,7 @@ function keynoteRemarks(kind) {
   return `<section class="keynote-remarks" aria-label="Suggested words for Sam">
     <h4>Suggested words for Sam</h4>
     ${keynote.remarks.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}
-    ${keynote.cue ? `<p class="stage-cue"><strong>Delivery cue.</strong> ${escape(keynote.cue)}</p>` : ''}
+    ${keynote.cue ? `<p class="stage-cue">${escape(keynote.cue)}</p>` : ''}
   </section>`;
 }
 
@@ -141,6 +144,8 @@ function chapterFeature(kind) {
       return commitments(deliveryMethod, 'How we deliver the ProACT mission');
     case 'standards':
       return commitments(proactPrinciples, 'The ProACT Way principles');
+    case 'staff':
+      return commitments(workingAtProact, 'How staff can help');
     case 'pillars': {
       const [label, description, example] = pillars[activeIndex];
       return `<div class="interactive pillars" data-feature="${kind}"><div class="pillar-list" role="group" aria-label="Strategic pillars">${selectionButtons(
@@ -149,32 +154,22 @@ function chapterFeature(kind) {
       )}</div>${detailPanel(label, description, example)}</div>`;
     }
     case 'roadmap': {
-      const [quarter, title, priorities] = roadmap[activeIndex];
+      const [, title, priorities] = roadmap[activeIndex];
       return `<div class="interactive roadmap" data-feature="${kind}"><div class="quarter-tabs" role="group" aria-label="Roadmap quarters">${selectionButtons(
         kind,
         roadmap.map((row) => row[0]),
       )}</div>
-        <div class="quarter-content" aria-live="polite"><span class="overline">PROPOSED · ${quarter} ${vision.year}</span><h3>${title}</h3><ul>${priorities.map((item) => `<li>${item}</li>`).join('')}</ul></div></div>`;
+        <div class="quarter-content" aria-live="polite"><h3>${title}</h3><ul>${priorities.map((item) => `<li>${item}</li>`).join('')}</ul></div></div>`;
     }
-    case 'journey':
-      return `<div class="journey" data-feature="${kind}"><div class="journey-track" role="group" aria-label="Client journey stages">${selectionButtons(
+    case 'journey': {
+      const [stage, description] = journey[activeIndex];
+      return `<div class="interactive feature" data-feature="${kind}"><div class="feature-tabs" role="group" aria-label="Client journey stages">${selectionButtons(
         kind,
-        journey.map(
-          (stage, i) => `<span class="sr-only">${stage}</span><span aria-hidden="true">${pad(i + 1)}</span>`,
-        ),
-      )}</div><p aria-live="polite">${journey[activeIndex]}</p></div>`;
+        journey.map(([label]) => label),
+      )}</div>${detailPanel(stage, description)}</div>`;
+    }
     case 'metrics':
       return `<ul class="metrics">${metrics.map((metric) => `<li>${metric.name}</li>`).join('')}</ul>`;
-    case 'formula':
-      return '<div class="formula">Expertise <i>+</i> People <i>+</i> Relationships <i>+</i> Technology <i>+</i> Commercial Focus</div>';
-    case 'vision':
-      return '<div class="concepts"><span>PROACT EXPATRIATE ADVICE</span><span>LOCAL SPECIALISTS</span><span>RECIPROCAL REFERRALS</span></div>';
-    case 'together':
-      return '<div class="connected" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><b>ONE PROACT</b></div>';
-    case 'digital':
-      return '<div class="comparison"><div><small>DISCONNECTED PROCESS</small><p>Repeat the same updates. Search several places for the latest information.</p></div><span aria-hidden="true">→</span><div><small>SHARED WORKFLOW</small><p>Find the status and next action in one place. Spend more time with clients.</p></div></div>';
-    case 'closing':
-      return `<div class="concepts closing-signoff"><span>One ProACT.</span><span>${vision.title}.</span><span>${vision.year}.</span></div>`;
     default:
       return '';
   }
@@ -183,13 +178,12 @@ function chapterFeature(kind) {
 function chapter(scene, chapterIndex, exploreMode = false) {
   const heading = escape(scene.headline).replaceAll('\n', '<br>');
   return `<section class="story-section kind-${scene.kind} ${exploreMode ? 'explore-section' : ''}" id="chapter-${chapterIndex + 1}" aria-labelledby="scene-${chapterIndex + 1}">
-    <div class="story-meta"><span>${pad(chapterIndex + 1)} / ${count}</span><span>${scene.kicker}</span><span>${scene.status.toUpperCase()}</span></div>
-    <div class="story-main"><div class="story-index">${pad(chapterIndex + 1)} <span>${scene.title.toUpperCase()}</span></div>
-      <h2 id="scene-${chapterIndex + 1}" tabindex="-1">${heading}</h2><p class="story-lead">${scene.body}</p>
+    <div class="story-main">
+      <h2 id="scene-${chapterIndex + 1}" tabindex="-1">${heading}</h2>${scene.body ? `<p class="story-lead">${scene.body}</p>` : ''}
       ${chapterFeature(scene.kind)}
       ${keynoteQuote(scene.kind, exploreMode)}
-      ${exploreMode ? `<details><summary>Explore this chapter</summary><p>${scene.detail}</p></details>` : ''}
-    </div><div class="story-end"><span>ONE PROACT. ${vision.title.toUpperCase()}.</span><span>${vision.year}</span></div>
+      ${exploreMode ? `<details><summary>Read more</summary><p>${scene.detail}</p></details>` : ''}
+    </div>
   </section>`;
 }
 
@@ -197,7 +191,7 @@ function chapterOptions() {
   return chapters
     .map(
       (scene, i) =>
-        `<option value="${i}" ${mode === 'present' && i === index ? 'selected' : ''}>${pad(i + 1)} — ${scene.title}</option>`,
+        `<option value="${i}" ${mode === 'present' && i === index ? 'selected' : ''}>${scene.title}</option>`,
     )
     .join('');
 }
@@ -207,34 +201,33 @@ function presentation() {
   return `<div class="presentation ${controls ? '' : 'controls-hidden'}">
     ${
       controls
-        ? `<div class="present-top">${logo}<div>
-      <button data-action="notes" aria-expanded="${notes}">Presenter notes</button><button data-action="fullscreen" aria-label="Toggle fullscreen">⛶</button><button data-action="home" aria-label="Exit presentation">✕</button>
+        ? `<div class="present-top">${brandLogo(true)}<div>
+      <button data-action="notes" aria-expanded="${notes}">Presenter notes</button><button data-action="fullscreen" aria-label="Toggle fullscreen">Fullscreen</button><button data-action="home" aria-label="Exit presentation">Exit</button>
     </div></div>`
         : ''
     }
     <main>${chapter(scene, index)}</main>
     ${
       controls
-        ? `<div class="present-bottom"><button data-action="previous" aria-label="Previous chapter" ${index === 0 ? 'disabled' : ''}>←</button><button data-action="next" aria-label="Next chapter" ${index === count - 1 ? 'disabled' : ''}>→</button>
-      <label class="chapter-select"><span>${pad(index + 1)} / ${count}</span><select aria-label="Jump to chapter">${chapterOptions()}</select></label>
-      <div class="progress" role="progressbar" aria-label="Presentation progress" aria-valuenow="${index + 1}" aria-valuemax="${count}" aria-valuemin="0"><span style="width:${((index + 1) / count) * 100}%"></span></div><button data-action="hide">Hide controls</button></div>`
+        ? `<div class="present-bottom"><button data-action="previous" aria-label="Previous chapter" ${index === 0 ? 'disabled' : ''}>Back</button><select class="chapter-select" aria-label="Jump to chapter">${chapterOptions()}</select><button data-action="next" aria-label="Next chapter" ${index === count - 1 ? 'disabled' : ''}>Next</button><button data-action="hide">Hide controls</button></div>`
         : '<button class="restore" data-action="show">Show controls</button>'
     }
     ${
       notes
-        ? `<aside class="notes" aria-label="Presenter notes"><button data-action="notes" aria-label="Close presenter notes">✕</button>
-      <span class="overline">PRESENTER NOTES · APPROX. ${scene.minutes} MIN</span><h3>${scene.title}</h3>${keynoteRemarks(scene.kind)}<p>${scene.notes}</p><p><strong>Key message.</strong> ${scene.body}</p><p><strong>Practical context.</strong> ${scene.detail}</p>
-      <div class="notes-next">UP NEXT <strong>${chapters[index + 1]?.title ?? 'End of presentation'}</strong></div><span id="timer"></span></aside>`
+        ? `<aside class="notes" aria-label="Presenter notes"><button data-action="notes" aria-label="Close presenter notes">Close</button>
+      <p class="overline">About ${scene.minutes} min</p><h3>${scene.title}</h3>${keynoteRemarks(scene.kind)}<p>${scene.notes}</p>
+      <details><summary>Background</summary><p>${scene.detail}</p></details>
+      <div class="notes-next">Up next <strong>${chapters[index + 1]?.title ?? 'End of presentation'}</strong></div><span id="timer"></span></aside>`
         : ''
     }
     </div>`;
 }
 
 function explore() {
-  return `${header()}<main><div class="explore-head"><div class="eyebrow"><span></span> THE ${vision.year} STRATEGIC VISION</div>
+  return `${header()}<main><div class="explore-head"><p class="eyebrow">Our plans for ${vision.year}</p>
      <h1>${vision.title}<span>.</span></h1><p class="hero-theme">${vision.theme}</p><p>${vision.introduction}</p>
-    </div><div class="explore-nav"><label for="explore-chapters">EXPLORE THE STRATEGY</label>
-      <select id="explore-chapters" aria-label="Jump to chapter in explore mode"><option value="">Jump to a chapter</option>${chapterOptions()}</select><button data-action="present">Open presentation ${arrow}</button></div>
+    </div><div class="explore-nav">
+      <select id="explore-chapters" aria-label="Jump to chapter in explore mode"><option value="">Jump to a chapter</option>${chapterOptions()}</select><button data-action="present">Open presentation</button></div>
     ${chapters.map((scene, i) => chapter(scene, i, true)).join('')}</main>${footer()}`;
 }
 
@@ -376,7 +369,7 @@ function updateTimer() {
   const timer = app.querySelector('#timer');
   if (!timer) return;
   const seconds = Math.floor((Date.now() - started) / 1000);
-  timer.textContent = `ELAPSED ${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
+  timer.textContent = `Elapsed ${Math.floor(seconds / 60)}:${pad(seconds % 60)}`;
 }
 
 setInterval(updateTimer, 1000);

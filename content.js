@@ -4,9 +4,17 @@ export const vision = {
   theme: 'Living & working abroad.',
   year: 2027,
   statement:
-    'To become a leading independent expatriate advisory business, helping individuals, families and enterprises live, work and prosper across borders through specialist advice and a network of agents, independent professionals and ProACT-branded partners.',
+    'We want people moving or doing business abroad to think of ProACT first. We’ll work with local advisers who know their markets and build a team that can help clients across borders.',
   introduction:
-    'We’re expanding our expatriate advisory services across Europe and the Middle East, connecting people who live and work abroad with the expertise they need.',
+    'We’ve spent over 25 years helping people live and work abroad. Now we want to reach more of them, starting in Europe and the Middle East.',
+};
+
+export const origin = {
+  headline: 'It started in Pafos.',
+  summary:
+    'When the company Sam worked for collapsed, he set out to help his mum and stepdad with their investments. That work grew into ProACT Partnership.',
+  today:
+    'People still come to us with decisions that affect their families, their savings and where they’ll live. We can help by listening carefully, explaining what we know and following up when we say we will.',
 };
 
 export const mission = {
@@ -45,6 +53,24 @@ export const proactPrinciples = [
   },
 ];
 
+export const workingAtProact = [
+  {
+    title: 'Listen to a client.',
+    description:
+      'If you’re new, ask to sit in on a call. Afterwards, see if you can explain in your own words what the client is trying to decide.',
+  },
+  {
+    title: 'Ask when you’re unsure.',
+    description:
+      'Find the colleague who can help. Then make sure the client knows who’ll get back to them and when.',
+  },
+  {
+    title: 'Share what you’ve learned.',
+    description:
+      'If you’ve done the work before, talk a newer colleague through a case. Tell them what you’d do differently next time.',
+  },
+];
+
 const samSaysSource = 'https://proactpartnership.com/proact-sam-says';
 
 // Published lines are separate from suggested remarks written for the presentation.
@@ -53,22 +79,23 @@ export const samKeynote = {
     line: 'Thoughts Beget Actions',
     source: samSaysSource,
     remarks: [
-      'Think about the moment a client first says, “What if we moved abroad?” It might be at the kitchen table. It might be over a call with a business partner. A big decision usually starts with a small question.',
-      'For more than 25 years, people have trusted us with that question. Now I want us to ask one of our own. How much more could we do for them, together? That’s what I mean by a new frontier.',
+      'Before I talk about where we’re going, I want to tell you how we started. I was in Pafos when the company I worked for collapsed. My mum and stepdad had invested, and I wanted to help them.',
+      'That’s where ProACT began. If you’ve just joined us, this is the part of our story I most want you to know.',
     ],
-    cue: 'Pause after the question. Then advance to Where We Come From.',
+    cue: 'Pause after “I wanted to help them.” Then move to the Pafos slide.',
   },
   heritage: {
     line: 'Roots to Grow Wings to Fly',
     source: samSaysSource,
     remarks: [
-      'Our roots are in the clients who trusted us and the people here who earned that trust. The colleague who took the time to explain a difficult decision. The adviser who picked up the phone when it mattered. That’s what gives us the confidence to go further.',
+      'I started by helping my mum and stepdad. That work grew into ProACT Partnership. More than 25 years on, the people who call us are still trying to make decisions that matter to their families. They deserve the care I wanted for mine.',
+      'Think of a colleague who picked up the phone when a client needed them or took the time to explain a difficult choice. Every time we do that, we’re carrying on the work we started in Pafos.',
     ],
-    cue: 'If you have a suitable example, credit a colleague for a specific act of care.',
+    cue: 'Thank a colleague and tell the room what they did for a client.',
   },
   mission: {
     remarks: [
-      'People come to us because they want to get on with their lives. They want to move, build a business or make a home somewhere new. We help them understand what to do next. More partners will help us do that in more places. More technical capacity in Cyprus will help us deliver where we already work.',
+      'It began with my family. Today it might be someone moving abroad with their children, or someone deciding whether to invest in another country. We help them understand what to do next. More partners will help us do that in more places, and more technicians will help us deliver the work here in Cyprus.',
     ],
   },
   together: {
@@ -86,6 +113,12 @@ export const samKeynote = {
       'I want to get back in a room with people who are weighing up a move abroad. Put a good ProACT adviser on stage with someone who knows the local market. Give people time to ask their questions. Then make sure they know who they can talk to afterwards.',
     ],
   },
+  staff: {
+    remarks: [
+      'If it’s your first week, ask to sit in on a client call. Listen for what they’re trying to decide. Then ask the adviser what they heard. You’ll learn a lot from that conversation.',
+      'If you’ve been here a while, make room for someone to sit in with you. Talk them through what went well and what you’d do differently. I’d like that to be how we learn here.',
+    ],
+  },
   standards: {
     remarks: [
       'How does a client know we’re professional? They see it in the first email, in the accuracy of the work and in what we do when something goes wrong.',
@@ -97,17 +130,17 @@ export const samKeynote = {
     line: 'Measure to Manage Progress',
     source: 'https://proactpartnership.com/proact-sam-says/kiv27h0fh4q3jmjdv6keprqw641y61',
     remarks: [
-      'At the end of a quarter, let’s ask what got better for our clients. Did the seminar lead to useful conversations? Did the referral help the person we sent? What should we change next time? That’s how we turn a review into progress.',
+      'At the end of a quarter, let’s ask what got better for our clients. Did the seminar lead to useful conversations? Did the referral help the person we sent? What should we change next time? Let’s write down what we’ll change and check it the next time we meet.',
     ],
   },
   closing: {
     line: 'The Only Way Forward is Through',
     source: samSaysSource,
     remarks: [
-      'Before you leave today, think of one thing you can do this week. Make the introduction you’ve been meaning to make. Fix a handover that keeps causing confusion. Share something you’ve learned that could help the person next to you.',
-      'Our clients take bold steps in their lives. Let’s take ours. One ProACT. A new frontier. Living and working abroad.',
+      'I couldn’t change what had happened to the company I worked for. I could help my mum and stepdad. That’s where I started.',
+      'Think about who you can help this week. A client waiting for an answer? A new colleague who could use an hour with you? Pick someone and follow through. I’d be proud to see us do that as we grow.',
     ],
-    cue: 'Give the room a moment to think of an action. Deliver the last three phrases slowly and leave the final scene on screen.',
+    cue: 'Give people a moment to pick something. Leave the final slide on screen.',
   },
 };
 
@@ -299,9 +332,8 @@ export const metrics = [
   'Referrals sent and received',
   'New engagements for ProACT and partners',
 ].map((name) => ({ name, value: null, status: 'awaiting approved figures' }));
-const make = (title, kicker, headline, body, detail, notes, kind = 'standard', minutes = 1.5) => ({
+const make = (title, headline, body, detail, notes, kind = 'standard', minutes = 1.5) => ({
   title,
-  kicker,
   headline,
   body,
   detail,
@@ -313,43 +345,37 @@ const make = (title, kicker, headline, body, detail, notes, kind = 'standard', m
 export const chapters = [
   make(
     vision.title,
-    'THE 2027 STRATEGIC VISION',
     `${vision.title}.\n${vision.theme}`,
     vision.introduction,
-    'We are building on over 25 years of helping people live and work abroad. Our next step is to widen where we can help, deepen local relationships and make the experience feel connected across borders.',
-    'Open with the client planning a move, protecting their family or starting a business abroad. Our ambition is to be the adviser they can turn to, wherever the next decision takes them. Then recognise the work that brought ProACT here.',
+    origin.summary,
+    'Tell the Pafos story before introducing the plans for 2027. Give new starters a chance to hear how helping one family became the work we do today.',
     'opening',
   ),
   make(
-    'Where We Come From',
-    'OUR HERITAGE',
-    'Over 25 years of helping people live and work abroad.',
-    'Our story has always been about people, trust and the confidence to navigate change.',
-    'Our experience, professional expertise and lasting relationships are the foundations of what comes next. Every person who has contributed to ProACT is part of that story.',
-    'Recognise the people who built ProACT and the trust clients have placed in us. Our future builds on that foundation. Transition to the changing world around us.',
+    'How ProACT Began',
+    origin.headline,
+    origin.summary,
+    origin.today,
+    'If you can, thank someone in the room for a specific thing they did to help a client. Connect their work to the reason you started ProACT.',
     'heritage',
   ),
   make(
     'The World Is Changing',
-    'A WORLD IN MOTION',
-    'The world around us is evolving. So must we.',
-    'International lives are becoming more connected. Expectations are changing. New possibilities are emerging.',
+    'Clients need advice in more than one country.',
+    'A family might live in Cyprus, run a business in Britain and own property somewhere else. The advice has to join up.',
     'Cross-border complexity, digital working and AI are changing how professional services are delivered. Clients increasingly value responsive, integrated support. Technology gives our people new ways to serve them, not a replacement for human expertise.',
     'Describe change as an opportunity. Use an example of a client who needs coordinated advice across borders. Move from external change to the opportunity within ProACT.',
   ),
   make(
     'Our Opportunity',
-    'BUILDING ON OUR STRENGTHS',
-    'We have the experience. We have the expertise.',
-    'Now we build the organisation that unlocks their full potential.',
-    'Expertise + People + Relationships + Technology + Commercial Focus = A Stronger ProACT. This is an evolution of existing strengths, brought together with greater clarity and connection.',
+    'We already know what clients ask for.',
+    'We can help more of them if local partners know when to call us and our team knows who to bring in.',
+    'Build on the relationships and expertise we already have. Use shared systems and clear service offers so it’s easier for someone to pick up a case, follow a lead or bring in a specialist.',
     'Emphasise evolution and the assets we already have. Explain how bringing expertise, people, relationships, technology and commercial focus together creates more value. Introduce the vision.',
-    'formula',
   ),
   make(
     'Our Vision',
-    'THE NORTH STAR',
-    'The expatriate adviser people turn to when life crosses borders.',
+    'We want to be the first call when someone moves abroad.',
     vision.statement,
     'Europe and the Middle East are our priority regions. Agents introduce prospective clients, independent professionals refer work in both directions, and selected partners represent ProACT under our brand. Each relationship helps clients access the right advice across borders.',
     'Explain why expatriate advice is the centre of the vision. ProACT brings the whole picture together and local advisers bring the depth clients need in their jurisdiction. Transition to the human purpose behind the work.',
@@ -358,7 +384,6 @@ export const chapters = [
   ),
   make(
     'Our Mission and Purpose',
-    'THE PROACT MISSION',
     mission.headline,
     mission.statement,
     `${mission.purpose} We simplify international decisions by combining professional advice, personal relationships and technology. Adding partners extends the services we can provide internationally. Adding technicians strengthens the delivery of our Cyprus services.`,
@@ -367,42 +392,36 @@ export const chapters = [
   ),
   make(
     'One ProACT',
-    'TOGETHER, AS ONE',
-    'One team. One shared purpose. One standard of excellence.',
     'One ProACT.',
+    'When a colleague picks up a case, they should know what the client is waiting for and who will do it.',
     'Our identity is not defined by where we work. From an office, remotely, from home or with clients, we belong to the same organisation. We share information, support one another and take collective responsibility for the client experience.',
     'Let each phrase land. Stress that every location and role belongs equally. Give an example of colleagues sharing knowledge to help a client. Transition to the tools that support collaboration.',
     'together',
   ),
   make(
     'Digital by Default. Personal by Design.',
-    'TECHNOLOGY WITH PURPOSE',
-    'Technology should make us more human, not less.',
-    'Better systems give our people more time to do what matters most.',
+    'Less time chasing updates.',
+    'Keep the case status and next action in one place. That gives us more time to talk to clients.',
     'Monday.com, integrated communications, automation, intelligent workflows and AI-assisted processes can reduce repetitive administration, improve access to information and make collaboration more responsive. Technology enables the vision; people bring it to life.',
     'Contrast time spent searching for information with time spent helping a client. Technology supports professional judgement and relationships. Transition to the client journey.',
-    'digital',
   ),
   make(
     'Reimagining the Client Experience',
-    'A CONNECTED JOURNEY',
-    'Every interaction matters. Every client is our client.',
-    'However many people are involved, clients should experience one integrated organisation.',
+    'Tell the client what happens next.',
+    'At each handover, say who’s taking over, what they’ll do and when the client will hear from us.',
     'From the first enquiry through discovery, recommendations, engagement, service delivery and ongoing support, every handover is an opportunity to build trust and a long-term relationship.',
     'Walk through the journey and point out that different colleagues contribute at each stage. The client should never have to navigate our internal structure. Transition to growth.',
     'journey',
   ),
   make(
     'Growth Through Expertise',
-    'VALUE THAT GOES BOTH WAYS',
-    'Creating more value for our clients. Creating more value for ProACT.',
-    'Commercial growth starts with understanding what clients genuinely need.',
+    'Ask clients what’s changed.',
+    'A move, a new business or a change at home can be a reason to get back in touch and offer help.',
     'Clearer services, structured sales development, client reviews, recurring services, educational resources and stronger marketing help valuable expertise reach the people who need it. Growth means recognising and rewarding that value, never selling unnecessary services.',
     'Connect commercial growth to genuine client needs. A proactive review can reveal a useful service a client did not know existed. Introduce the seven pillars.',
   ),
   make(
     'Our Overseas Partner Network',
-    'INTERNATIONAL EXPANSION',
     'Grow across Europe and the Middle East.',
     'Build three kinds of local relationship: agents who bring us leads, professionals who refer work both ways, and partners who operate under the ProACT brand.',
     'Start where clients already need help. Agree how agents pass through leads, how professionals refer and accept work, and what operating under the ProACT brand requires. In each relationship, clarify who leads the client engagement, who bills and how information is shared with consent.',
@@ -412,7 +431,6 @@ export const chapters = [
   ),
   make(
     'ProACT Events',
-    'SEMINARS AROUND THE WORLD',
     'The return of ProACT Events.',
     'Bring prospective clients, ProACT advisers and local specialists together through in-person seminars, starting in Europe and the Middle East.',
     'Start with practical sessions where we can find an audience and a local partner. A seminar on planning a move could bring together tax, residency and estate planning speakers. Offer attendees a clear way to ask for help, agree follow-up with partners and track the work these introductions create for both firms.',
@@ -422,24 +440,22 @@ export const chapters = [
   ),
   make(
     'Our Seven Strategic Pillars',
-    'THE FRAMEWORK',
-    'Seven pillars. One shared ambition.',
-    'A connected framework for turning our vision into action.',
-    'Each pillar contributes to one overarching vision. Select a pillar to explore its objective and what it could mean in practice.',
+    'Where we’ll put our effort.',
+    '',
+    'Choose a priority to see what we’ll do and how it could work.',
     'Introduce the pillars as connected parts of one strategy, not seven separate projects. Select a few examples relevant to the audience. Transition to everyday impact.',
     'pillars',
   ),
   make(
     'What This Means for You',
-    'STRATEGY IN EVERYDAY LIFE',
-    'A better way to work, together.',
-    'Clearer priorities. Better information. More time for meaningful work.',
-    'An administrator could find information without chasing multiple colleagues. A consultant could see a more complete client picture. A client services colleague could follow a clearer journey. A manager could spot priorities earlier. The ambition is better collaboration, useful systems, skill development and pride in our work.',
-    'Make the strategy tangible with examples for administrators, consultants, client services and managers. These are intended improvements, not promises of specific employment outcomes. Transition to shared standards.',
+    'Start by listening to a client.',
+    'You can help from your first week. Find out what the client needs and ask a colleague how you can help.',
+    'A new starter can help by taking clear notes and checking who owns the next step. A colleague who’s handled similar cases can explain why a question matters or show how to make a useful handover. Make time for both.',
+    'Ask people who have been here a while to remember who helped them on their first case. Invite them to do the same for someone joining now.',
+    'staff',
   ),
   make(
     'Our Standards',
-    'THE PROACT WAY',
     'Professional in everything we do.',
     'Clients should see our standards in how we communicate, the quality of our work and how we respond when something goes wrong.',
     'We take ownership, work together and put clients first. We communicate early, act on what we learn and take pride in the details. What we learn from one case should make the next case better.',
@@ -448,9 +464,8 @@ export const chapters = [
   ),
   make(
     'The ProACT Way',
-    'PROACT METHODOLOGY',
-    'One process, from the first question to the final action.',
-    'Put the ProACT Way into practice. Understand the client’s circumstances, then Advise, Report and Return across the services in scope.',
+    'Advise, report and follow through.',
+    'Find out what the client needs, write down what we recommend and do what we agreed.',
     'ProACT Language gives our team a common way to talk about services, status and next steps. Use a standard subject line, a client reference number and a standard billing process so work can be picked up and followed across teams. Apply the methodology across tax, wills, immigration and residency, property, investment and business, assigning each matter to the appropriate adviser.',
     'Take a hypothetical tax and residency enquiry through Advise, Report and Return. Show how a standard subject, the client reference number and a clear bill make it easier to coordinate the case. Confirm where a local or appropriately qualified specialist needs to take the lead.',
     'methodology',
@@ -458,7 +473,6 @@ export const chapters = [
   ),
   make(
     'Diamond Clients',
-    'BESPOKE CONCIERGE SERVICE',
     'Extra care for Diamond clients.',
     'We’re proposing five client tiers. Diamond brings extra attention, bespoke support and closer coordination for clients who need it.',
     'The proposed tiers are Diamond, Gold, Silver, Bronze and Normal. For Diamond clients, agree a named contact, a tailored scope and check-ins that fit the client. Use best efforts to coordinate specialists and follow up on agreed actions. Define how tiers are assigned and what each service covers as the model develops.',
@@ -468,47 +482,43 @@ export const chapters = [
   ),
   make(
     'Our Journey Through 2027',
-    'THE PROPOSED ROADMAP',
-    'A year of purposeful progress.',
-    'Four chapters of work. One direction of travel.',
+    'What we plan to do in 2027.',
+    'The proposed plan starts with choosing markets and working out what we need in Cyprus.',
     'This roadmap is proposed and subject to leadership approval. Select a quarter to explore its indicative priorities.',
     'Explain that this is a proposed roadmap, subject to leadership approval. Walk through foundations, integration, growth and consolidation. Transition to how progress can be understood.',
     'roadmap',
   ),
   make(
     'How We Measure Success',
-    'MEANINGFUL OUTCOMES',
-    'Progress is more than a number.',
-    'We will understand success through the outcomes that matter to clients, colleagues and the business.',
+    'How will we know it’s working?',
+    'Review what clients tell us, how well we deliver and what happens after an event or referral.',
     'Measure client and business outcomes, plus seminar enquiries, consultations, leads from agents, referrals in each direction and new engagements for both ProACT and its partners. Approved figures can be added when available; no targets or historical results are assumed here.',
     'Explain the balanced set of measures. No figures or targets are being presented until approved. Transition from measuring progress to the longer-term ambition.',
     'metrics',
   ),
   make(
     'ProACT in 2030',
-    'LOOKING AHEAD',
-    'Built for the years ahead.',
-    'An organisation built not just for today, but for the years ahead.',
+    'Where we want to be by 2030.',
+    'Help clients in more countries, give them a local adviser they can call and have the people in place to do the work well.',
     'By 2030, we aspire to support clients in more jurisdictions through trusted local firms, run a recognised international seminar programme and deliver consistent, personal service across borders. We want a more resilient and commercially successful organisation that creates opportunities for our people. This is an aspirational future state, not a financial forecast.',
     'Paint the picture of a more capable and resilient organisation. Make clear this is an aspiration, not a forecast. Transition to the invitation.',
   ),
   make(
     'The Invitation',
-    'OUR NEXT CHAPTER',
-    'The future of ProACT is not something that happens to us. It is something we build together.',
-    'Every person. Every interaction. Every improvement.',
-    'The future of ProACT is not something that happens to us. It is something we build together. One ProACT. A New Frontier. Living and working abroad.',
-    'Invite everyone to see themselves in this future. Pause after “Every person. Every interaction. Every improvement.” Finish with One ProACT. A New Frontier. Living and working abroad.',
+    'Who can we help next?',
+    'ProACT started with Sam helping his family. This week, pick one person you can help.',
+    'Call a client who’s waiting for an answer. Invite a new colleague to sit in on a case. Pick something you can do this week and follow it through.',
+    'Return to Pafos, then ask the room who they can help this week. Give everyone a moment to think.',
     'closing',
   ),
 ];
 export const journey = [
-  'Initial enquiry',
-  'Understanding circumstances',
-  'Professional discovery',
-  'Recommendations and services',
-  'Client engagement',
-  'Exceptional delivery',
-  'Ongoing support',
-  'Long-term relationship',
+  ['Enquiry', 'Acknowledge the enquiry and tell the client who will be in touch.'],
+  ['Circumstances', 'Ask about their plans, the countries involved and any deadlines.'],
+  ['Discovery', 'Decide what information we need and which advisers should be involved.'],
+  ['Recommendations', 'Explain what we recommend, what it covers and what it will cost.'],
+  ['Engagement', 'Confirm who will do the work and when the client can expect to hear from us.'],
+  ['Delivery', 'Complete the work, explain the outcome and check for anything still outstanding.'],
+  ['Support', 'Keep in touch about agreed actions and deadlines.'],
+  ['Review', 'Check what’s changed and ask whether the client needs any further help.'],
 ];
