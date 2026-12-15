@@ -19,3 +19,4 @@ Edit `content.js`: the `chapters`, `pillars`, `roadmap`, `metrics` and `journey`
 Serve these static files behind your organisation's authenticated access control. This site contains internal strategic material and has no authentication of its own; do not deploy it publicly. A future strategy hub can add structured updates alongside the existing content model without introducing a backend for this release.
 # proact-2027
 # proact-2027
+# proact-2027
