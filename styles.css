@@ -21,7 +21,7 @@ button, select { color: inherit; font: inherit; }
 button { border: 0; background: transparent; cursor: pointer; }
 button:disabled { cursor: default; opacity: .45; }
 button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-h2[tabindex] { outline: none; }
+h1[tabindex], h2[tabindex] { outline: none; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 
@@ -61,7 +61,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
   inset: 0;
   background: linear-gradient(90deg, #071a2a 10%, #071a2afa 23%, #071a2ae7 37%, #071a2a8c 62%, #071a2a1c 100%), linear-gradient(0deg, #071a2ab8, transparent 57%);
 }
-.hero-copy { max-width: 55rem; animation: scene-in .65s ease-out both; }
+.hero-copy { max-width: 55rem; }
 .eyebrow, .overline {
   color: var(--red);
   font-size: .85rem;
@@ -89,8 +89,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .intro { padding: clamp(3.2rem, 8vw, 7.5rem) var(--side); display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2.5rem; align-items: baseline; }
 .intro h2 { font-size: clamp(2.8rem, 5vw, 5.25rem); line-height: .99; letter-spacing: -.025em; }
 .intro p { color: var(--muted); max-width: 43rem; }
+.intro p + p { margin-top: .75rem; }
 .intro .text-link { padding-inline: 0; }
 .intro .text-link:hover { color: var(--red); }
+.story-links { display: flex; flex-wrap: wrap; gap: .15rem 1.25rem; }
 .chapter-preview { padding: clamp(2.5rem, 5vw, 5.5rem) var(--side); background: #e9e9e0; }
 .chapter-preview h2 { font-size: clamp(2.4rem, 4vw, 4rem); }
 .preview-grid { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; }
@@ -140,13 +142,14 @@ footer button { min-height: 44px; text-align: left; padding: 0; }
 .explore-section summary { padding: .75rem 0; cursor: pointer; font-weight: 700; font-size: .85rem; }
 .explore-section details p { color: var(--scene-subtle); }
 
-.presentation { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: var(--night); }
+.presentation { position: relative; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: var(--night); }
 .presentation main { flex: 1; min-height: 0; overflow: auto; }
+.presentation .outgoing-stage { position: absolute; inset-inline: 0; pointer-events: none; overflow: hidden; }
 .presentation .story-section { padding: clamp(1rem, 4vh, 3rem) var(--side); min-height: 100%; }
-.presentation .story-main { animation: scene-in .5s ease-out both; }
 .presentation .story-main h2 { font-size: clamp(2.85rem, min(6.2vw, 10vh), 6.4rem); }
-.presentation .kind-methodology .story-main h2, .presentation .kind-closing .story-main h2 { font-size: clamp(2.5rem, min(5.5vw, 8.5vh), 5.6rem); }
-@keyframes scene-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.presentation .kind-methodology .story-main h2 { font-size: clamp(2.5rem, min(5.5vw, 8.5vh), 5.6rem); }
+.kind-closing .story-main h2 { max-width: 20ch; text-wrap: balance; }
+.kind-closing .story-lead { max-width: 42rem; }
 .present-top, .present-bottom { z-index: 5; display: flex; align-items: center; gap: clamp(.2rem, 1.25vw, 1rem); padding: .3rem var(--side); background: var(--night); color: var(--white); font-size: .76rem; }
 .present-top .brand { width: clamp(90px, 12vw, 125px); }
 .present-top > div { display: flex; align-items: center; margin-left: auto; }
@@ -191,11 +194,28 @@ footer button { min-height: 44px; text-align: left; padding: 0; }
 .commitments { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem 1.5rem; list-style: none; padding: 0; margin: clamp(1rem, 3.3vh, 2.5rem) 0 0; max-width: 65rem; }
 .commitments h3 { font-size: clamp(1.45rem, 2.4vw, 2.4rem); line-height: 1.08; }
 .commitments p { font-size: clamp(.85rem, 1.12vw, 1rem); color: var(--scene-subtle); margin-top: .45rem; }
+.history-milestones .history-period { color: var(--scene-accent); font-size: .8rem; font-weight: 700; margin: 0 0 .3rem; }
+.chapter-sources { display: flex; flex-wrap: wrap; list-style: none; gap: .15rem .65rem; padding: 0; margin: .5rem 0 0; font-size: .78rem; }
+.chapter-sources a { color: var(--scene-subtle); text-underline-offset: .2em; }
 .keynote-quote { margin: clamp(.85rem, 2.5vh, 1.75rem) 0 0; }
 .keynote-quote blockquote { margin: 0; color: var(--scene-accent); font: italic clamp(1.35rem, 2.5vw, 2.3rem)/1.12 var(--serif); }
 .keynote-quote figcaption { margin-top: .3rem; color: var(--scene-subtle); font-size: .75rem; }
 .keynote-quote a { color: inherit; text-underline-offset: .2em; }
 .keynote-quote a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel-enter { animation: panel-in 250ms ease-out; }
+  @keyframes panel-in { from { opacity: .6; transform: translateY(5px); } }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 70%) {
+    .explore-section .story-main {
+      animation: explore-in 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes explore-in { from { opacity: .82; transform: translateY(14px); } }
+  }
+}
 
 @media (max-width: 720px) {
   .topbar { height: 62px; }

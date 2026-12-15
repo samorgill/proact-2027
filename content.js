@@ -3,19 +3,116 @@ export const vision = {
   title: 'A New Frontier',
   theme: 'Living & working abroad.',
   year: 2027,
+  ambition: 'A global expatriate services business.',
   statement:
-    'We want people moving or doing business abroad to think of ProACT first. We’ll work with local advisers who know their markets and build a team that can help clients across borders.',
+    'We’re building a worldwide network of trusted partners so more families, founders and businesses can get local advice and the same care from ProACT wherever they live, work or invest.',
   introduction:
-    'We’ve spent over 25 years helping people live and work abroad. Now we want to reach more of them, starting in Europe and the Middle East.',
+    'We’ve spent more than two decades helping people live and work abroad. Now we want to reach more of them, starting in Europe and the Middle East.',
 };
 
 export const origin = {
-  headline: 'It started in Pafos.',
-  summary:
-    'When the company Sam worked for collapsed, he set out to help his mum and stepdad with their investments. That work grew into ProACT Partnership.',
+  headline: 'It began with a move to Cyprus.',
+  beginning:
+    'Sam’s mum moved to Cyprus in the early 1990s. He followed in 1999 and worked as an adviser in Limassol.',
+  turningPoint:
+    'When the company Sam worked for collapsed, his mum and stepdad lost their investments. So did many other expats. Seeing what that meant for families like his own drove Sam to found ProACT Partnership in Pafos.',
   today:
     'People still come to us with decisions that affect their families, their savings and where they’ll live. We can help by listening carefully, explaining what we know and following up when we say we will.',
 };
+
+export const proactHistory = [
+  {
+    period: '2003–2008',
+    title: 'A practice in Cyprus',
+    description:
+      'ProACT Partnership Limited was registered in Cyprus in 2003. By 2008, Sam was speaking up about delays to property title deeds, and ProACT was offering seminars in Cyprus and the UK.',
+    sources: [
+      ['Cyprus company record', 'https://cyprusregistry.com/companies/HE/138530'],
+      [
+        'Cyprus Mail, 2008',
+        'https://archive.cyprus-mail.com/2008/09/17/new-group-hopes-to-clear-up-developer-s-title-deeds-mess/',
+      ],
+      [
+        'Sam’s 2008 article',
+        'https://property-partnership.com/overseas-property-guides/overseas-property-guide.cfm?id=175',
+      ],
+    ],
+  },
+  {
+    period: '2009–2015',
+    title: 'Working across two countries',
+    description:
+      'A UK company was incorporated in 2009. By 2015, ProACT was helping expats with tax returns in both Cyprus and the UK and offering online reviews.',
+    sources: [
+      ['UK Companies House', 'https://find-and-update.company-information.service.gov.uk/company/07045443'],
+      ['ProACT tax archive, 2015', 'https://proactpartnership.com/blog/tax-returns-2015-cyprus-uk'],
+    ],
+  },
+  {
+    period: '2020–2022',
+    title: 'Taking the seminars online',
+    description:
+      'ProACT ran online workshops on Brexit and Cyprus tax in 2020. Regular webinars followed, with time for clients to ask questions from wherever they were living.',
+    sources: [['ProACT events archive', 'https://proactpartnership.com/events']],
+  },
+  {
+    period: 'Today',
+    title: 'A family office for expats',
+    description:
+      'Clients can come to ProACT for advice on a move, their family or their business. The team brings together tax, accountancy, wills, residency and property support, with a partner programme for work that needs local expertise.',
+    sources: [
+      ['ProACT services', 'https://proactpartnership.com/about-us'],
+      ['ProACT Partner Programme', 'https://proactpartnership.com/blog/become-a-proact-partner'],
+    ],
+  },
+];
+
+export const worldChanges = [
+  {
+    title: 'AI gives clients a head start',
+    description:
+      'Clients can arrive with an answer from an AI tool. They still need someone to check the sources, understand their circumstances and explain what they can do next.',
+    sources: [
+      [
+        'OECD evidence on AI use',
+        'https://www.oecd.org/en/about/news/announcements/2026/01/ai-use-by-individuals-surges-across-the-oecd-as-adoption-by-firms-continues-to-expand.html',
+      ],
+    ],
+    response: {
+      title: 'Use AI for the first draft',
+      description:
+        'Pilot approved tools for routine drafts and checklists. Keep client data in approved systems. The adviser checks the sources and takes responsibility for what goes out.',
+    },
+  },
+  {
+    title: 'Startups can go international early',
+    description:
+      'A small team can sell overseas and hire across borders early on. The founder’s move, the company’s setup and the first hire can bring questions in several countries at once.',
+    sources: [
+      ['OECD on small firms and international trade', 'https://www.oecd.org/en/topics/smes-and-trade.html'],
+      [
+        'EU guidance on hiring across borders',
+        'https://europa.eu/youreurope/business/hiring-managing-staff/social-security-health/registering-employer/index_en.htm',
+      ],
+    ],
+    response: {
+      title: 'Give founders one place to start',
+      description:
+        'Ask about the founder, the company and the team in the same first call. Agree which questions need a local specialist and give the client one contact to coordinate the work.',
+    },
+  },
+  {
+    title: 'Brexit changed the route for British clients',
+    description:
+      'A British family planning a move to Cyprus today can face different residency and work requirements from someone already protected by the Withdrawal Agreement.',
+    sources: [['UK government guidance on living in Cyprus', 'https://www.gov.uk/guidance/living-in-cyprus']],
+    response: {
+      title: 'Get involved before the move',
+      description:
+        'Ask when the client moved, where they plan to live and whether they’ll work there. Use current country guidance and bring in a local adviser early, while the client can still change their plans.',
+    },
+  },
+];
 
 export const mission = {
   headline: 'Expatriate services for families and businesses.',
@@ -33,6 +130,42 @@ export const deliveryMethod = [
     title: 'Add technicians for Cyprus services.',
     description:
       'Build the technical capacity to handle more Cyprus work, with clear ownership from advice through to delivery.',
+  },
+];
+
+export const globalGrowth = [
+  {
+    title: 'Build a worldwide partner network',
+    description:
+      'Start in Europe and the Middle East. Add firms in markets where clients need help and agree what work each partner can take on.',
+  },
+  {
+    title: 'Build teams that can serve more clients',
+    description:
+      'Strengthen the technical team in Cyprus and give our people and partners shared processes so they can take on more work together.',
+  },
+  {
+    title: 'Keep one standard of service',
+    description:
+      'Agree how we advise, hand work over and follow up. Give each client a named contact who takes responsibility for keeping the work moving.',
+  },
+];
+
+export const dataOpportunities = [
+  {
+    title: 'See the full client picture',
+    description:
+      'Bring client details, advice, documents and the next action into one shared record, so colleagues can pick up a case with the right context.',
+  },
+  {
+    title: 'Make better decisions',
+    description:
+      'See where enquiries come from, which services clients need and where work is waiting. Use that evidence to decide what to improve and where to grow.',
+  },
+  {
+    title: 'Work across borders',
+    description:
+      'Give authorised colleagues and partners the information they need for their part of a case, with clear ownership and a consistent client experience.',
   },
 ];
 
@@ -71,6 +204,59 @@ export const workingAtProact = [
   },
 ];
 
+export const peopleRecognition = {
+  team: [
+    {
+      title: 'Lizzie',
+      description:
+        'Thank you for the great work you do for our clients as our paralegal. The care you bring to their matters makes a difference.',
+    },
+    {
+      title: 'Katerina',
+      description: 'Thank you for the care and expertise you bring to preparing our clients’ tax returns.',
+    },
+    {
+      title: 'Rafa',
+      description:
+        'You started in administration and developed into a tax registration specialist. Your willingness to learn shows what’s possible at ProACT.',
+    },
+  ],
+  colleagues: [
+    {
+      title: 'Anna',
+      description:
+        'Thank you for your dedication to scheduling, for keeping the calendar moving and for bringing us suggestions and ideas.',
+    },
+    {
+      title: 'Willaine',
+      description:
+        'You bring expert administration and a real understanding of how the business works. Thank you for the knowledge you share.',
+    },
+    {
+      title: 'Jelo',
+      description:
+        'Thank you for your diligence and for helping clients take the next step after a consultant review, turning those conversations into engagements.',
+    },
+  ],
+  newcomers: [
+    {
+      title: 'Rebecca',
+      description:
+        'Since joining last quarter, you’ve become an important part of the team. Thank you for the progress you’re making with our operations and systems.',
+    },
+    {
+      title: 'Adina',
+      description:
+        'You joined last quarter to help with KYC and AML compliance and hit the ground running. Thank you for getting stuck in so quickly.',
+    },
+    {
+      title: 'Chris Curry',
+      description:
+        'As our external investment adviser, you look after the clients we introduce to you. Thank you for the care you give them.',
+    },
+  ],
+};
+
 const samSaysSource = 'https://proactpartnership.com/proact-sam-says';
 
 // Published lines are separate from suggested remarks written for the presentation.
@@ -79,19 +265,49 @@ export const samKeynote = {
     line: 'Thoughts Beget Actions',
     source: samSaysSource,
     remarks: [
-      'Before I talk about where we’re going, I want to tell you how we started. I was in Pafos when the company I worked for collapsed. My mum and stepdad had invested, and I wanted to help them.',
-      'That’s where ProACT began. If you’ve just joined us, this is the part of our story I most want you to know.',
+      'My mum moved to Cyprus first, in the early nineties. I followed her in 1999 and worked as an adviser in Limassol.',
+      'So when people ask me how ProACT started, I think first about my family and our own move abroad. What happened next gave me a reason to start something of my own.',
     ],
-    cue: 'Pause after “I wanted to help them.” Then move to the Pafos slide.',
+    cue: 'Let the room picture the move to Cyprus. Then go to How ProACT Began.',
   },
   heritage: {
     line: 'Roots to Grow Wings to Fly',
     source: samSaysSource,
     remarks: [
-      'I started by helping my mum and stepdad. That work grew into ProACT Partnership. More than 25 years on, the people who call us are still trying to make decisions that matter to their families. They deserve the care I wanted for mine.',
-      'Think of a colleague who picked up the phone when a client needed them or took the time to explain a difficult choice. Every time we do that, we’re carrying on the work we started in Pafos.',
+      'Then the company I worked for collapsed. My mum and stepdad lost their investments. So did many other people who’d moved abroad.',
+      'That’s why I founded ProACT Partnership in Pafos. I wanted families like mine to have someone they could turn to, who would listen, explain their options and help them work out what to do next.',
     ],
-    cue: 'Thank a colleague and tell the room what they did for a client.',
+    cue: 'Pause after mentioning the losses. Then tell the room why you started ProACT.',
+  },
+  history: {
+    remarks: [
+      'Those early conversations were about things people couldn’t put off. In Pafos, we heard from buyers who’d been waiting years for their title deeds. We were offering seminars in Cyprus and the UK by 2008, where people could bring those questions to us.',
+      'By 2015, we were doing tax returns in both countries and speaking with clients online. When Brexit raised questions about tax and residency, we ran workshops and webinars so people could ask us directly, wherever they were living.',
+      'Today a family can come to us about a move and get help with their tax, their wills and the business they’re bringing with them. We’ve kept finding new ways to answer the questions people bring us. That’s what I want us to keep doing as we grow.',
+    ],
+    cue: 'Tell one example you remember from the early seminars or webinars, then bring it back to what a family can ask us for today.',
+  },
+  world: {
+    remarks: [
+      'Imagine a British founder who wants to move to Cyprus. Their customers are in Britain, they’re about to hire someone in Spain, and they’ve already asked an AI tool where to set up the company. That could all come up in the first call.',
+      'I moved to Cyprus in 1999. A British family making the same move today may face different questions about where they can live and work. I want us to ask those questions early, listen to what the client has already found and work out which local specialists need to be involved.',
+    ],
+    cue: 'Use the founder’s example to connect the three changes. Leave the practical response for the next slide.',
+  },
+  adaptation: {
+    remarks: [
+      'On that first call, I want one of us to hear the whole plan. Tell the founder who will look at the move, who will check the business questions and when we’ll get back to them.',
+      'If AI can help us draft a checklist or get a routine email started, let’s try it on work we can check. Then put the time we save into the conversation with the client. That’s a change we can make and see the benefit from.',
+    ],
+    cue: 'Give the team one thing to try on the next case. Ask what the client is planning to do before you decide which service they need.',
+  },
+  data: {
+    remarks: [
+      'Imagine a client calls from Cyprus and a colleague in the UK needs to help. They can see what we’ve agreed, who’s doing the work and what the client is waiting for. We stop asking the same questions and start moving the case forward.',
+      'Now imagine we can see those patterns across the business. We can see which seminars lead to enquiries, where clients need advice and which partners are helping. That gives us a better basis for deciding where to grow.',
+      'We’ll only get there if each of us records information consistently and checks it is right. We’ll share it with people who need it to do their work and keep a person responsible for each decision.',
+    ],
+    cue: 'Ask the room which piece of information they most often have to chase. Use their answer to introduce the proposed pilot.',
   },
   mission: {
     remarks: [
@@ -110,7 +326,7 @@ export const samKeynote = {
   },
   events: {
     remarks: [
-      'I want to get back in a room with people who are weighing up a move abroad. Put a good ProACT adviser on stage with someone who knows the local market. Give people time to ask their questions. Then make sure they know who they can talk to afterwards.',
+      'We’ve held seminars in Cyprus and the UK, and we took that work online through workshops and webinars. I want to get back in a room with people who are weighing up a move abroad. Let’s put a ProACT adviser on stage with someone who knows the local market, leave time for questions and make sure people know who to talk to afterwards.',
     ],
   },
   staff: {
@@ -118,6 +334,27 @@ export const samKeynote = {
       'If it’s your first week, ask to sit in on a client call. Listen for what they’re trying to decide. Then ask the adviser what they heard. You’ll learn a lot from that conversation.',
       'If you’ve been here a while, make room for someone to sit in with you. Talk them through what went well and what you’d do differently. I’d like that to be how we learn here.',
     ],
+  },
+  'people-team': {
+    remarks: [
+      'Before we talk about what comes next, I want to thank the people who make ProACT what it is. Lizzie, thank you for the care you give our clients. Katerina, thank you for the work you put into their tax returns.',
+      'Rafa, you joined us in administration and have grown into a tax registration specialist. You’ve put the work into learning something new, and I want to recognise that.',
+    ],
+    cue: 'Look at each person as you thank them. Give the room time to respond.',
+  },
+  'people-colleagues': {
+    remarks: [
+      'Anna, thank you for the work you put into scheduling and the calendar, and for sharing your ideas. Willaine, you understand how this business works and we depend on your experience in administration.',
+      'Jelo, thank you for your diligence and for helping people move forward after a consultant review. You help turn a conversation into a client we can look after.',
+    ],
+    cue: 'If you can, add a recent example of each person’s work.',
+  },
+  'people-newcomers': {
+    remarks: [
+      'Rebecca and Adina joined us last quarter. Rebecca, you’re becoming integral to the way we work, and your progress with our operations and systems is making a difference. Adina, you came in to help with KYC and AML compliance and you hit the ground running.',
+      'And Chris, thank you for looking after the clients we introduce to you for investment advice. Good partners matter to our clients and to us.',
+    ],
+    cue: 'Welcome Rebecca and Adina and thank Chris for his work as an external adviser.',
   },
   standards: {
     remarks: [
@@ -133,14 +370,38 @@ export const samKeynote = {
       'At the end of a quarter, let’s ask what got better for our clients. Did the seminar lead to useful conversations? Did the referral help the person we sent? What should we change next time? Let’s write down what we’ll change and check it the next time we meet.',
     ],
   },
-  closing: {
-    line: 'The Only Way Forward is Through',
-    source: samSaysSource,
+  'growth-payments': {
     remarks: [
-      'I couldn’t change what had happened to the company I worked for. I could help my mum and stepdad. That’s where I started.',
-      'Think about who you can help this week. A client waiting for an answer? A new colleague who could use an hour with you? Pick someone and follow through. I’d be proud to see us do that as we grow.',
+      'Our online payments have grown. From the first of January to the fifteenth of December, the dashboard shows £75,826 in 2025 and £83,880 in 2026. That is an increase of £8,054, or 10.6 per cent.',
+      'That reflects the work of the people who respond to enquiries, advise clients and help them take the next step. Thank you. These are provisional dashboard figures, and we need to reconcile them with our accounts before treating them as final revenue.',
     ],
-    cue: 'Give people a moment to pick something. Leave the final slide on screen.',
+    cue: 'Allow time to recognise the team behind the results.',
+  },
+  'growth-website': {
+    remarks: [
+      'More people are finding us online. Squarespace recorded 47,815 visits from the first of January to the fifteenth of December 2026, and reports that visits were up 14 per cent on the comparable period last year.',
+      'A visit is not necessarily a new client. The next step is to understand which sources bring enquiries, and which enquiries become clients, so we can invest our time where it makes a difference.',
+    ],
+  },
+  'growth-systems': {
+    remarks: [
+      'Aircall and monday.com are important parts of the picture, but the information available today does not give us a reliable comparison for 2025 and 2026. We should not guess at those figures.',
+      'Our opportunity is to connect the journey: from a website visit to an enquiry, a conversation, a client and the service we deliver. A shared record will help us see what works and give each client a better experience.',
+    ],
+    cue: 'Invite the team to help make records complete and consistent.',
+  },
+  scale: {
+    remarks: [
+      'Picture a family leaving Britain for Cyprus while their business starts selling in the Middle East. They can call one person at ProACT. That person brings in the right partners, explains who’s doing what and stays with the family until they have their answers.',
+      'To offer that to more families, we need partners who know their markets, teams that can do the work and a way of working we can all share. We start in Europe and the Middle East and grow into other markets as we find people we trust.',
+    ],
+  },
+  closing: {
+    remarks: [
+      'I started ProACT in Pafos because I wanted my mum and stepdad to have someone they could turn to. I want a family or a founder making a move anywhere in the world to be able to turn to us in the same way.',
+      'We can build that together. If you’re new, start by listening to the next client. If you’ve done this for years, show someone else what you’ve learned. With partners around the world, that’s how we’ll build a global expatriate services business that can help many more people.',
+    ],
+    cue: 'Pause after the last sentence and leave the vision on screen.',
   },
 };
 
@@ -284,6 +545,8 @@ export const roadmap = [
       'Establish referral and event baselines',
       'Define the ProACT Way and Diamond scope',
       'Identify where Cyprus services need more technical capacity',
+      'Agree the core client record, data owner and access rules',
+      'Write first-call checklists for British movers and founders with plans in more than one country',
     ],
   ],
   [
@@ -292,6 +555,8 @@ export const roadmap = [
     [
       'Agree referral and handover standards',
       'Pilot Advise, Report and Return case templates',
+      'Pilot AI drafting on agreed tasks and give advisers time to review the results',
+      'Pilot shared client records and consistent partner referral tracking',
       'Plan the first joint seminars',
       'Define billing and responsibilities across firms',
       'Plan how to bring in technicians for priority Cyprus services',
@@ -304,7 +569,8 @@ export const roadmap = [
       'Run pilot seminars with local partners',
       'Review agent leads, referrals and work won by ProACT and partners',
       'Trial eligible Diamond engagements',
-      'Expand the services that prove useful to clients',
+      'Trial a coordinated startup service with local specialists',
+      'Review enquiries and partner referrals to identify markets with client demand',
     ],
   ],
   [
@@ -314,6 +580,7 @@ export const roadmap = [
       'Review results by market and partner',
       'Refine the seminar and referral model',
       'Review client experience and delivery capacity',
+      'Review time saved, corrections needed and the quality of client follow-up before expanding AI use',
       'Agree priorities for 2028',
     ],
   ],
@@ -331,7 +598,28 @@ export const metrics = [
   'Leads introduced by agents',
   'Referrals sent and received',
   'New engagements for ProACT and partners',
+  'Completeness of client records',
+  'Time to respond and complete a handover',
+  'Enquiries and referrals by market',
 ].map((name) => ({ name, value: null, status: 'awaiting approved figures' }));
+
+export const growthEvidence = {
+  payments: [
+    { title: '2025', description: '£75,826 in online payments' },
+    { title: '2026', description: '£83,880 in online payments' },
+    { title: 'Growth', description: 'Up £8,054 — an increase of 10.6%' },
+  ],
+  website: [
+    { title: '47,815 visits', description: 'Website visits recorded from 1 January to 15 December 2026.' },
+    { title: 'Up 14%', description: 'Squarespace’s year-on-year comparison for the same year-to-date period.' },
+    { title: 'The opportunity', description: 'Connect visits to enquiries and clients to understand what brings people to ProACT.' },
+  ],
+  systems: [
+    { title: 'Aircall', description: 'The analytics available show the last six months. We need historical data to compare full periods.' },
+    { title: 'monday.com', description: 'The sales board contains useful activity, but its Year field is incomplete. We need consistent dates to compare results.' },
+    { title: 'One connected picture', description: 'Bring website, calls, sales and payments together to follow the client journey and make better decisions.' },
+  ],
+};
 const make = (title, headline, body, detail, notes, kind = 'standard', minutes = 1.5) => ({
   title,
   headline,
@@ -347,48 +635,53 @@ export const chapters = [
     vision.title,
     `${vision.title}.\n${vision.theme}`,
     vision.introduction,
-    origin.summary,
-    'Tell the Pafos story before introducing the plans for 2027. Give new starters a chance to hear how helping one family became the work we do today.',
+    origin.beginning,
+    'Start with your mum’s move to Cyprus, then your own move and work in Limassol. Tell the Pafos story on the next slide.',
     'opening',
   ),
   make(
     'How ProACT Began',
     origin.headline,
-    origin.summary,
+    origin.beginning,
     origin.today,
     'If you can, thank someone in the room for a specific thing they did to help a client. Connect their work to the reason you started ProACT.',
     'heritage',
   ),
   make(
-    'The World Is Changing',
-    'Clients need advice in more than one country.',
-    'A family might live in Cyprus, run a business in Britain and own property somewhere else. The advice has to join up.',
-    'Cross-border complexity, digital working and AI are changing how professional services are delivered. Clients increasingly value responsive, integrated support. Technology gives our people new ways to serve them, not a replacement for human expertise.',
-    'Describe change as an opportunity. Use an example of a client who needs coordinated advice across borders. Move from external change to the opportunity within ProACT.',
-  ),
-  make(
-    'Our Opportunity',
-    'We already know what clients ask for.',
-    'We can help more of them if local partners know when to call us and our team knows who to bring in.',
-    'Build on the relationships and expertise we already have. Use shared systems and clear service offers so it’s easier for someone to pick up a case, follow a lead or bring in a specialist.',
-    'Emphasise evolution and the assets we already have. Explain how bringing expertise, people, relationships, technology and commercial focus together creates more value. Introduce the vision.',
-  ),
-  make(
-    'Our Vision',
-    'We want to be the first call when someone moves abroad.',
-    vision.statement,
-    'Europe and the Middle East are our priority regions. Agents introduce prospective clients, independent professionals refer work in both directions, and selected partners represent ProACT under our brand. Each relationship helps clients access the right advice across borders.',
-    'Explain why expatriate advice is the centre of the vision. ProACT brings the whole picture together and local advisers bring the depth clients need in their jurisdiction. Transition to the human purpose behind the work.',
-    'vision',
+    'How ProACT Grew',
+    'We grew by listening to what expats needed.',
+    'From Pafos to the UK, and from seminars to online advice, we found more ways to help people living abroad.',
+    'A client buying a home in Cyprus might also have income in the UK, a family to look after and a business to run. As more of those questions came to us, we brought more of the advice together. The next step is to do that with more local partners, starting in Europe and the Middle East.',
+    'Treat the 2003 date as company registration. The story of why you began sits in the previous chapter. Use the early seminars to set up the plan to bring in-person ProACT Events back.',
+    'history',
     2,
   ),
   make(
-    'Our Mission and Purpose',
-    mission.headline,
-    mission.statement,
-    `${mission.purpose} We simplify international decisions by combining professional advice, personal relationships and technology. Adding partners extends the services we can provide internationally. Adding technicians strengthens the delivery of our Cyprus services.`,
-    'Describe a family relocating abroad or a business investing overseas. Explain how a local partner can bring expertise in another jurisdiction and how additional technicians can strengthen the Cyprus work we deliver. Then move to the team that makes it possible.',
-    'mission',
+    'The World Is Changing',
+    'The questions our clients ask have changed.',
+    'Imagine a British founder moving to Cyprus, selling to customers in the UK and hiring in Spain. They may have asked AI for advice before they’ve spoken to us.',
+    'The founder may need several answers before moving or making a first hire. A British retiree already living in Cyprus may have different questions about the arrangements they’ve had for years. In each case, find out what the client is about to decide, what they’ve already read and who can check the advice for them.',
+    'Start with the founder and their first call. Ask the room who they’d bring into the conversation and why.',
+    'world',
+    2,
+  ),
+  make(
+    'How ProACT Will Adapt',
+    'We have to change how we work.',
+    'Start earlier with clients who are moving or starting a business. Use the time we save on routine work to give them better advice and follow-up.',
+    'Begin with a shared first-call checklist and a named lead for each client. Put the draft AI workflow and the proposed startup service through small trials. Compare time saved, corrections and what clients tell us before rolling them out.',
+    'Ask which part of the first call or handover we can make clearer this week. Use the roadmap to show where the proposed trials fit.',
+    'adaptation',
+    2,
+  ),
+  make(
+    'One Shared Picture',
+    'Know the client. Know what happens next.',
+    'Bring our client information together, so people across ProACT can find the context they need and make better decisions.',
+    'A shared record should include the client reference, circumstances, services, documents, case owner and next action. Pilot it with a small group, agree who keeps each part accurate and give colleagues and partners access according to their role. Track permission to share and use approved systems. Bring data together through connected systems where appropriate, with a clear source for each key field.',
+    'Show the client moving from a Cyprus adviser to a UK colleague and then to a local partner. Explain what each person needs to see, who updates the record and how that helps the client avoid repeating their story.',
+    'data',
+    2,
   ),
   make(
     'One ProACT',
@@ -400,10 +693,10 @@ export const chapters = [
   ),
   make(
     'Digital by Default. Personal by Design.',
-    'Less time chasing updates.',
-    'Keep the case status and next action in one place. That gives us more time to talk to clients.',
-    'Monday.com, integrated communications, automation, intelligent workflows and AI-assisted processes can reduce repetitive administration, improve access to information and make collaboration more responsive. Technology enables the vision; people bring it to life.',
-    'Contrast time spent searching for information with time spent helping a client. Technology supports professional judgement and relationships. Transition to the client journey.',
+    'Good information gives us more time for clients.',
+    'Keep case updates and next steps in one place. Use reliable information to spot what needs attention, and try AI for routine drafts with an adviser checking the work.',
+    'Start with a routine message or a checklist built from current sources. Keep client details in approved systems, check each draft and record where it needs correction. Decide whether to expand the trial based on time saved and the quality of the work.',
+    'Give an example of a meeting follow-up written from an adviser’s checked notes. Ask how much time it saved and what still needed to be corrected.',
   ),
   make(
     'Reimagining the Client Experience',
@@ -433,7 +726,7 @@ export const chapters = [
     'ProACT Events',
     'The return of ProACT Events.',
     'Bring prospective clients, ProACT advisers and local specialists together through in-person seminars, starting in Europe and the Middle East.',
-    'Start with practical sessions where we can find an audience and a local partner. A seminar on planning a move could bring together tax, residency and estate planning speakers. Offer attendees a clear way to ask for help, agree follow-up with partners and track the work these introductions create for both firms.',
+    'ProACT was offering seminars in Cyprus and the UK by 2008 and later added online workshops and webinars. Start the new in-person series with practical sessions where we can find an audience and a local partner. A seminar on planning a move could bring together tax, residency and estate planning speakers. Give attendees a way to ask for help and agree who follows up.',
     'Explain the three objectives: attract prospective customers, give ProACT and partner specialists a platform, and generate work for participating partners. Take the audience from seminar registration through introductions, consultations and follow-up.',
     'events',
     2,
@@ -453,6 +746,33 @@ export const chapters = [
     'A new starter can help by taking clear notes and checking who owns the next step. A colleague who’s handled similar cases can explain why a question matters or show how to make a useful handover. Make time for both.',
     'Ask people who have been here a while to remember who helped them on their first case. Invite them to do the same for someone joining now.',
     'staff',
+  ),
+  make(
+    'Thank You to Our Team',
+    'The people behind ProACT.',
+    'Every client we help is supported by people who care about getting the work right. Thank you.',
+    'Lizzie, Katerina and Rafa each bring knowledge and care to the work clients rely on. Rafa’s development from administration into tax registration also shows what we can achieve when we make room to learn.',
+    'Thank each person by name and give the room time to recognise their contribution.',
+    'people-team',
+    2,
+  ),
+  make(
+    'Thank You to Our Colleagues',
+    'Thank you for keeping things moving.',
+    'Good service depends on the people who organise, understand and follow through.',
+    'Anna’s scheduling and ideas, Willaine’s administrative expertise and understanding of the business, and Jelo’s diligence and client follow-up all help ProACT deliver for clients.',
+    'Speak to Anna, Willaine and Jelo directly. Add a personal example if one comes to mind.',
+    'people-colleagues',
+    2,
+  ),
+  make(
+    'Welcoming Our New Colleagues',
+    'A warm welcome, and thank you.',
+    'Rebecca and Adina joined us last quarter and are already making a difference. We also want to thank Chris for looking after the clients we introduce.',
+    'Rebecca is helping advance our operations and systems. Adina joined to support KYC and AML compliance. Chris Curry is an external investment adviser who looks after referred ProACT clients.',
+    'Welcome Rebecca and Adina by name. Thank Chris for the care he gives referred clients as an external investment adviser.',
+    'people-newcomers',
+    2,
   ),
   make(
     'Our Standards',
@@ -497,18 +817,64 @@ export const chapters = [
     'metrics',
   ),
   make(
-    'ProACT in 2030',
-    'Where we want to be by 2030.',
-    'Help clients in more countries, give them a local adviser they can call and have the people in place to do the work well.',
-    'By 2030, we aspire to support clients in more jurisdictions through trusted local firms, run a recognised international seminar programme and deliver consistent, personal service across borders. We want a more resilient and commercially successful organisation that creates opportunities for our people. This is an aspirational future state, not a financial forecast.',
-    'Paint the picture of a more capable and resilient organisation. Make clear this is an aspiration, not a forecast. Transition to the invitation.',
+    'Online Sales',
+    'Online payments are up 10.6%.',
+    'From £75,826 in 2025 to £83,880 in 2026 — an increase of £8,054.',
+    'Both figures cover 1 January to 15 December. Admin dashboard totals combine successful Stripe checkout and subscription payments, displayed in GBP equivalent. The dashboard converts EUR at its configured rate of €1.15 per £1; the GBP and EUR displays are equivalent values and must not be added together. Totals include small test payments and have not been reconciled against accounting or refunds. Figures are provisional.',
+    'Thank the team for the work behind the growth. Explain that these are provisional online payment totals, not reconciled company-wide revenue.',
+    'growth-payments',
+    1.5,
   ),
   make(
-    'The Invitation',
-    'Who can we help next?',
-    'ProACT started with Sam helping his family. This week, pick one person you can help.',
-    'Call a client who’s waiting for an answer. Invite a new colleague to sit in on a case. Pick something you can do this week and follow it through.',
-    'Return to Pafos, then ask the room who they can help this week. Give everyone a moment to think.',
+    'More People Finding ProACT',
+    'Website visits are up 14%.',
+    'Squarespace recorded 47,815 visits from 1 January to 15 December 2026.',
+    'The 14% change is Squarespace’s own comparison with the equivalent year-to-date period in 2025. Visits measure website activity, not unique clients or completed sales. The website and payment figures are separate measures and do not establish that one caused the other.',
+    'Celebrate the wider reach, then explain the opportunity to follow the path from a visit to an enquiry and a client.',
+    'growth-website',
+    1.5,
+  ),
+  make(
+    'A Clearer Picture of Growth',
+    'Our next step is to connect the whole client journey.',
+    'Aircall and monday.com can help us understand conversations and sales as our records become more complete.',
+    'Aircall analytics were limited to the last six months, so a 2025–2026 comparison was not available. The monday.com sales board’s Year field was incomplete, so it could not support a reliable annual comparison. Obtain comparable historical call data and use consistent dates and outcomes in the CRM before reporting growth. Link enquiries, calls, sales and payments using consistent client references.',
+    'Be clear that we do not yet have comparable growth figures for calls or the sales board. Explain how better records will help the team understand and improve the client journey.',
+    'growth-systems',
+    1.5,
+  ),
+  make(
+    'Our Vision',
+    'We want to be the first call when someone moves abroad.',
+    vision.statement,
+    'Europe and the Middle East are our priority regions. Agents introduce prospective clients, independent professionals refer work in both directions, and selected partners represent ProACT under our brand. Each relationship helps clients access the right advice across borders.',
+    'Explain why expatriate advice is the centre of the vision. ProACT brings the whole picture together and local advisers bring the depth clients need in their jurisdiction. Transition to the human purpose behind the work.',
+    'vision',
+    2,
+  ),
+  make(
+    'Our Mission and Purpose',
+    mission.headline,
+    mission.statement,
+    `${mission.purpose} We simplify international decisions by combining professional advice, personal relationships and technology. Adding partners extends the services we can provide internationally. Adding technicians strengthens the delivery of our Cyprus services.`,
+    'Describe a family relocating abroad or a business investing overseas. Explain how a local partner can bring expertise in another jurisdiction and how additional technicians can strengthen the Cyprus work we deliver. Then move to the team that makes it possible.',
+    'mission',
+  ),
+  make(
+    'ProACT in 2030',
+    'How we’ll serve more clients worldwide.',
+    'By 2030, we want to help clients in more countries and have the people, partners and systems to do the work well.',
+    'Grow where the demand and the right partners are there. Before adding a market, agree what we can deliver locally, who will lead each case and how we’ll tell whether the service is working.',
+    'Walk through the family’s case from the first call to the handover with a local partner. Show how the same approach helps ProACT serve more people.',
+    'scale',
+    2,
+  ),
+  make(
+    'The Global Vision',
+    vision.ambition,
+    vision.statement,
+    'The care Sam wanted for his family in Pafos is what we want people to get from ProACT in every market we serve.',
+    'Return to the story of your family in Pafos, then say what you want the team to build together.',
     'closing',
   ),
 ];

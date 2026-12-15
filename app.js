@@ -1,25 +1,32 @@
 import {
   chapters,
   clientTiers,
+  dataOpportunities,
   deliveryMethod,
   diamond,
   events,
+  globalGrowth,
+  growthEvidence,
   journey,
   methodology,
   metrics,
   origin,
   partners,
+  peopleRecognition,
   pillars,
+  proactHistory,
   proactPrinciples,
   roadmap,
   samKeynote,
   serviceAreas,
   vision,
   workingAtProact,
+  worldChanges,
 } from './content.js';
 
 const app = document.querySelector('#app');
 const count = chapters.length;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const pad = (n) => String(n).padStart(2, '0');
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 function brandLogo(onDark = false) {
@@ -38,6 +45,12 @@ let index = 0;
 let controls = true;
 let notes = false;
 let started = Date.now();
+let navigationAnimations = [];
+let outgoingStage;
+
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) stopNavigationMotion();
+});
 
 function header() {
   return `<header class="topbar"><button class="brand-button" data-action="home" aria-label="Go to the home page">${brandLogo()}</button>
@@ -54,7 +67,8 @@ function footer() {
 
 function home() {
   const originIndex = chapters.findIndex(({ kind }) => kind === 'heritage');
-  const chapterLinks = Object.keys(frontier)
+  const historyIndex = chapters.findIndex(({ kind }) => kind === 'history');
+  const chapterLinks = ['adaptation', ...Object.keys(frontier)]
     .map((kind) => {
       const chapterIndex = chapters.findIndex((chapter) => chapter.kind === kind);
       return `<button data-chapter="${chapterIndex}">${chapters[chapterIndex].title}</button>`;
@@ -65,7 +79,7 @@ function home() {
       <div class="hero-photo" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow">Our plans for ${vision.year}</p>
-        <h1>${vision.title}<span>.</span></h1>
+        <h1 tabindex="-1">${vision.title}<span>.</span></h1>
         <p class="hero-theme">${vision.theme}</p>
         <p class="hero-intro">${vision.introduction}</p>
         <div class="hero-actions">
@@ -76,7 +90,9 @@ function home() {
     </section>
     <section class="intro">
       <h2>${origin.headline}</h2>
-      <div><p>${origin.summary}</p><button class="text-link" data-chapter="${originIndex}">Read how ProACT began</button></div>
+      <div><p>${origin.beginning}</p><p>${origin.turningPoint}</p>
+        <div class="story-links"><button class="text-link" data-chapter="${originIndex}">Read how ProACT began</button><button class="text-link" data-chapter="${historyIndex}">See how we grew</button></div>
+      </div>
     </section>
     <section class="chapter-preview" aria-labelledby="strategy-anchors">
       <h2 id="strategy-anchors">What we’re working on</h2>
@@ -100,9 +116,18 @@ function detailPanel(label, description, example = '') {
     ${example ? `<p><strong>In practice.</strong> ${example}</p>` : ''}</div>`;
 }
 
-function commitments(items, label) {
+function sourceLinks(title, sources) {
+  return `<ul class="chapter-sources" aria-label="Sources for ${title}">${sources
+    .map(([label, url]) => `<li><a href="${url}">${label}</a></li>`)
+    .join('')}</ul>`;
+}
+
+function commitments(items, label, showSources = false) {
   return `<ul class="commitments" aria-label="${label}">${items
-    .map(({ title, description }) => `<li><h3>${title}</h3><p>${description}</p></li>`)
+    .map(
+      ({ title, description, sources }) => `<li><h3>${title}</h3><p>${description}</p>
+      ${showSources && sources?.length ? sourceLinks(title, sources) : ''}</li>`,
+    )
     .join('')}</ul>`;
 }
 
@@ -123,7 +148,18 @@ function keynoteRemarks(kind) {
   </section>`;
 }
 
-function chapterFeature(kind) {
+function historyMilestones(exploreMode) {
+  return `<ol class="commitments history-milestones" aria-label="ProACT history">${proactHistory
+    .map(
+      ({ period, title, description, sources }) => `<li><p class="history-period">${period}</p>
+      <h3>${title}</h3><p>${description}</p>
+      ${exploreMode ? sourceLinks(title, sources) : ''}
+    </li>`,
+    )
+    .join('')}</ol>`;
+}
+
+function chapterFeature(kind, exploreMode = false) {
   const activeIndex = selected.get(kind) ?? 0;
   const feature = frontier[kind];
   if (feature) {
@@ -140,12 +176,39 @@ function chapterFeature(kind) {
     </div>`;
   }
   switch (kind) {
+    case 'heritage':
+      return `<p class="story-lead">${origin.turningPoint}</p>`;
+    case 'history':
+      return historyMilestones(exploreMode);
+    case 'world':
+      return commitments(worldChanges, 'What’s changing for clients', exploreMode);
+    case 'adaptation':
+      return commitments(
+        worldChanges.map(({ response }) => response),
+        'How ProACT will adapt',
+      );
+    case 'data':
+      return commitments(dataOpportunities, 'Opportunities from shared information');
+    case 'growth-payments':
+      return commitments(growthEvidence.payments, 'Online payment growth');
+    case 'growth-website':
+      return commitments(growthEvidence.website, 'Website traffic growth');
+    case 'growth-systems':
+      return commitments(growthEvidence.systems, 'Connecting our systems');
+    case 'scale':
+      return commitments(globalGrowth, 'How ProACT will grow worldwide');
     case 'mission':
       return commitments(deliveryMethod, 'How we deliver the ProACT mission');
     case 'standards':
       return commitments(proactPrinciples, 'The ProACT Way principles');
     case 'staff':
       return commitments(workingAtProact, 'How staff can help');
+    case 'people-team':
+      return commitments(peopleRecognition.team, 'Thank you to Lizzie, Katerina and Rafa');
+    case 'people-colleagues':
+      return commitments(peopleRecognition.colleagues, 'Thank you to Anna, Willaine and Jelo');
+    case 'people-newcomers':
+      return commitments(peopleRecognition.newcomers, 'Welcome and thank you');
     case 'pillars': {
       const [label, description, example] = pillars[activeIndex];
       return `<div class="interactive pillars" data-feature="${kind}"><div class="pillar-list" role="group" aria-label="Strategic pillars">${selectionButtons(
@@ -180,7 +243,7 @@ function chapter(scene, chapterIndex, exploreMode = false) {
   return `<section class="story-section kind-${scene.kind} ${exploreMode ? 'explore-section' : ''}" id="chapter-${chapterIndex + 1}" aria-labelledby="scene-${chapterIndex + 1}">
     <div class="story-main">
       <h2 id="scene-${chapterIndex + 1}" tabindex="-1">${heading}</h2>${scene.body ? `<p class="story-lead">${scene.body}</p>` : ''}
-      ${chapterFeature(scene.kind)}
+      ${chapterFeature(scene.kind, exploreMode)}
       ${keynoteQuote(scene.kind, exploreMode)}
       ${exploreMode ? `<details><summary>Read more</summary><p>${scene.detail}</p></details>` : ''}
     </div>
@@ -225,31 +288,116 @@ function presentation() {
 
 function explore() {
   return `${header()}<main><div class="explore-head"><p class="eyebrow">Our plans for ${vision.year}</p>
-     <h1>${vision.title}<span>.</span></h1><p class="hero-theme">${vision.theme}</p><p>${vision.introduction}</p>
+     <h1 tabindex="-1">${vision.title}<span>.</span></h1><p class="hero-theme">${vision.theme}</p><p>${vision.introduction}</p>
     </div><div class="explore-nav">
       <select id="explore-chapters" aria-label="Jump to chapter in explore mode"><option value="">Jump to a chapter</option>${chapterOptions()}</select><button data-action="present">Open presentation</button></div>
     ${chapters.map((scene, i) => chapter(scene, i, true)).join('')}</main>${footer()}`;
 }
 
 function render(focusSelector) {
+  stopNavigationMotion();
   app.innerHTML = mode === 'home' ? home() : mode === 'present' ? presentation() : explore();
   if (focusSelector) app.querySelector(focusSelector)?.focus({ preventScroll: true });
   if (notes) updateTimer();
 }
 
+function stopNavigationMotion() {
+  navigationAnimations.forEach((animation) => animation.cancel());
+  navigationAnimations = [];
+  outgoingStage?.remove();
+  outgoingStage = undefined;
+}
+
+function animateNavigation(kind, update) {
+  if (reducedMotion.matches || !Element.prototype.animate) {
+    update();
+    return;
+  }
+
+  const pageChange = kind === 'page';
+  const previous = pageChange ? null : app.querySelector('.presentation > main');
+  const previousTop = previous?.offsetTop ?? 0;
+  const previousHeight = previous?.offsetHeight ?? 0;
+  const previousScroll = previous?.scrollTop ?? 0;
+  const direction = kind === 'backward' ? -1 : 1;
+  const enterFrom = pageChange ? 'translateY(14px)' : `translateX(${direction * 36}px)`;
+  const timing = { duration: 460, easing: 'cubic-bezier(.22, .65, .25, 1)' };
+
+  update();
+
+  const incoming = app.querySelector('main');
+  navigationAnimations.push(
+    incoming.animate(
+      [
+        { opacity: pageChange ? 0.4 : 0.65, transform: enterFrom },
+        { opacity: 1, transform: 'none' },
+      ],
+      timing,
+    ),
+  );
+
+  if (!previous) return;
+
+  // The outgoing slide is visual only. It never intercepts clicks or receives focus.
+  previous.inert = true;
+  previous.setAttribute('aria-hidden', 'true');
+  previous.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+  previous.classList.add('outgoing-stage');
+  previous.style.top = `${previousTop}px`;
+  previous.style.height = `${previousHeight}px`;
+  incoming.after(previous);
+  previous.scrollTop = previousScroll;
+  outgoingStage = previous;
+
+  const exit = previous.animate(
+    [
+      { opacity: 1, transform: 'none' },
+      { opacity: 0, transform: `translateX(${-direction * 28}px)` },
+    ],
+    { ...timing, fill: 'forwards' },
+  );
+  exit.onfinish = () => {
+    if (outgoingStage !== previous) return;
+    previous.remove();
+    outgoingStage = undefined;
+  };
+  navigationAnimations.push(exit);
+}
+
 function navigate(nextIndex, focusSelector = '.story-main h2') {
   const next = Math.max(0, Math.min(count - 1, nextIndex));
   if (next === index) return;
+  const direction = next > index ? 'forward' : 'backward';
   index = next;
-  render(focusSelector);
+  animateNavigation(direction, () => render(focusSelector));
 }
 
-function goToExploreChapter(chapterIndex) {
+function goToExploreChapter(chapterIndex, behavior = 'auto') {
   const section = app.querySelector(`#chapter-${chapterIndex + 1}`);
   section?.querySelector('h2')?.focus({ preventScroll: true });
-  section?.scrollIntoView();
+  section?.scrollIntoView({ behavior });
   const select = app.querySelector('#explore-chapters');
   if (select) select.value = chapterIndex;
+}
+
+function openMode(nextMode, chapterIndex) {
+  const changed = mode !== nextMode;
+  mode = nextMode;
+  notes = false;
+  if (mode === 'present') {
+    index = 0;
+    controls = true;
+    started = Date.now();
+  }
+
+  const update = () => {
+    const heading = mode === 'present' ? '.story-main h2' : 'main h1';
+    render(chapterIndex === undefined ? heading : undefined);
+    if (chapterIndex === undefined) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    else goToExploreChapter(chapterIndex, 'instant');
+  };
+  if (changed) animateNavigation('page', update);
+  else update();
 }
 
 app.addEventListener('click', async (event) => {
@@ -257,19 +405,20 @@ app.addEventListener('click', async (event) => {
   if (!button) return;
   const { action, chapter: chapterIndex, selection, option } = button.dataset;
   if (selection !== undefined) {
-    selected.set(selection, Number(option));
+    const nextOption = Number(option);
+    if ((selected.get(selection) ?? 0) === nextOption) return;
+    selected.set(selection, nextOption);
     const feature = button.closest('[data-feature]');
     const container = feature.parentElement;
     feature.outerHTML = chapterFeature(selection);
     container
       .querySelector(`[data-selection="${selection}"][data-option="${option}"]`)
       ?.focus({ preventScroll: true });
+    container.querySelector(`[data-feature="${selection}"] [aria-live]`)?.classList.add('panel-enter');
     return;
   }
   if (chapterIndex !== undefined) {
-    mode = 'explore';
-    render();
-    goToExploreChapter(Number(chapterIndex));
+    openMode('explore', Number(chapterIndex));
     return;
   }
   switch (action) {
@@ -277,15 +426,7 @@ app.addEventListener('click', async (event) => {
     case 'present':
     case 'explore':
       if (mode === 'present' && document.fullscreenElement) await document.exitFullscreen();
-      mode = action;
-      notes = false;
-      if (mode === 'present') {
-        index = 0;
-        controls = true;
-        started = Date.now();
-      }
-      render(mode === 'present' ? '.story-main h2' : undefined);
-      window.scrollTo(0, 0);
+      openMode(action);
       break;
     case 'next':
       navigate(index + 1);
@@ -318,7 +459,7 @@ app.addEventListener('click', async (event) => {
 });
 
 app.addEventListener('change', (event) => {
-  if (event.target.closest('.chapter-select')) navigate(Number(event.target.value), '.chapter-select select');
+  if (event.target.matches('.chapter-select')) navigate(Number(event.target.value), '.chapter-select');
   if (event.target.id === 'explore-chapters' && event.target.value)
     goToExploreChapter(Number(event.target.value));
 });
