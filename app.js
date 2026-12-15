@@ -1,29 +1,383 @@
-import {chapters,pillars,roadmap,metrics,journey} from './content.js';
-const app=document.querySelector('#app');
-let mode='home', index=0, selectedPillar=0, selectedQuarter=0, selectedJourney=0, controls=true, notes=false, started=Date.now();
-const pad=n=>String(n).padStart(2,'0');
-const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const logo=`<span class="brand"><img src="assets/proact-logo.png" alt="ProACT Partnership"></span>`;
-const iconArrow='<span aria-hidden="true">↗</span>';
-function header(){return `<header class="topbar">${logo}<div class="top-center"><span class="tiny-line"></span> OUR VISION FOR THE FUTURE</div><nav aria-label="Main navigation"><button data-action="explore">Explore the vision <span>↗</span></button><button class="nav-present" data-action="present">Presentation mode <span>↗</span></button></nav></header>`}
-function home(){return `${header()}<main><section class="hero"><div class="hero-copy"><div class="eyebrow"><span></span> THE 2027 STRATEGIC VISION</div><h1>One ProACT.<br><em>A New Chapter.</em></h1><p>Building on our heritage. Transforming how we work. Shaping our future.</p><div class="hero-actions"><button class="button primary" data-action="present">Begin the presentation <span>↗</span></button><button class="text-link" data-action="explore">Explore the vision <span>→</span></button></div><div class="hero-foot"><span>AN INTRODUCTION TO OUR FUTURE</span><span>01 — 17</span></div></div><div class="hero-image" role="img" aria-label="A city skyline looking towards the horizon"><div class="image-top">PROACT PARTNERSHIP <span>✳</span> EST. FOR THE FUTURE</div><div class="image-bottom"><div class="image-mark">P<span>.</span></div><div>INTERNATIONAL EXPERTISE.<br>PERSONAL CONNECTION.<br><strong>ONE SHARED FUTURE.</strong></div></div><div class="image-caption">A WORLD OF POSSIBILITY <span>01 / 17</span></div></div></section><section class="intro"><div class="section-label"><span>THE STORY AHEAD</span><span>01 — 17</span></div><div class="intro-grid"><p class="overline">ONE PROACT. ONE DIRECTION.</p><div><h2>Our future is something<br><em>we build together.</em></h2><p>For more than 25 years, we have helped people navigate life across borders. Now, we’re bringing our strengths together to shape what comes next.</p><button class="text-link dark" data-action="explore">Discover our story <span>→</span></button></div></div></section><section class="chapter-preview"><div class="section-label"><span>EXPLORE THE VISION</span><span>THE CHAPTERS</span></div><div class="preview-grid">${[1,6,10,16].map(i=>`<button data-chapter="${i}"><span>${pad(i+1)} / 17</span><strong>${chapters[i].title}</strong><b>↗</b></button>`).join('')}</div></section></main><footer><span>© PROACT PARTNERSHIP</span><span>ONE PROACT. A NEW CHAPTER. 2027.</span><span>INTERNAL STRATEGIC VISION</span></footer>`}
-function extras(c){if(c.kind==='pillars')return `<div class="interactive pillars"><div class="pillar-list">${pillars.map((p,i)=>`<button class="${i===selectedPillar?'active':''}" data-pillar="${i}"><span>${pad(i+1)}</span>${p[0]} <b>↗</b></button>`).join('')}</div><div class="selection"><span class="overline">STRATEGIC PILLAR ${pad(selectedPillar+1)}</span><h3>${pillars[selectedPillar][0]}</h3><p>${pillars[selectedPillar][1]}</p><small>IN PRACTICE</small><p>${pillars[selectedPillar][2]}</p></div></div>`;
-if(c.kind==='roadmap')return `<div class="interactive roadmap"><div class="quarter-tabs">${roadmap.map((q,i)=>`<button class="${i===selectedQuarter?'active':''}" data-quarter="${i}">${q[0]}</button>`).join('')}</div><div class="quarter-content"><span class="overline">PROPOSED · ${roadmap[selectedQuarter][0]} 2027</span><h3>${roadmap[selectedQuarter][1]}</h3><ul>${roadmap[selectedQuarter][2].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
-if(c.kind==='journey')return `<div class="journey"><div class="journey-track">${journey.map((j,i)=>`<button class="${i===selectedJourney?'active':''}" data-journey="${i}" aria-label="Stage ${i+1}: ${j}"><span>${pad(i+1)}</span></button>`).join('')}</div><p><span>STAGE ${pad(selectedJourney+1)} / 08</span> ${journey[selectedJourney]}</p></div>`;
-if(c.kind==='metrics')return `<div class="metrics">${metrics.map(m=>`<div><span>↗</span>${m.name}</div>`).join('')}</div>`;
-if(c.kind==='formula')return `<div class="formula">Expertise <i>+</i> People <i>+</i> Relationships <i>+</i> Technology <i>+</i> Commercial Focus</div>`;
-if(c.kind==='vision')return `<div class="concepts"><span>01 / INTERNATIONAL EXPERTISE</span><span>02 / EXCEPTIONAL PERSONAL SERVICE</span><span>03 / INTELLIGENT INFRASTRUCTURE</span></div>`;
-if(c.kind==='together')return `<div class="connected" aria-label="Connected people forming one team"><span></span><span></span><span></span><span></span><span></span><b>ONE PROACT</b></div>`;
-if(c.kind==='digital')return `<div class="comparison"><div><small>LESS OF THIS</small><p>Repetition. Searching. Disconnected processes.</p></div><span>→</span><div><small>MORE OF THIS</small><p>Clarity. Collaboration. Time for people.</p></div></div>`;
-return ''}
-function chapter(c,i,explore=false){return `<section class="story-section kind-${c.kind} ${explore?'explore-section':''}" id="chapter-${i+1}"><div class="story-meta"><span>${pad(i+1)} / 17</span><span>${c.kicker}</span><span>${c.status.toUpperCase()}</span></div><div class="story-main"><div class="story-index">${pad(i+1)} <span>— ${c.title.toUpperCase()}</span></div><h2>${esc(c.headline).replaceAll('\n','<br>')}</h2><p class="story-lead">${c.body}</p>${extras(c)}${explore?`<details><summary>Explore this chapter <span>+</span></summary><p>${c.detail}</p></details>`:''}</div><div class="story-end"><span>ONE PROACT. A NEW CHAPTER.</span><span>2027</span></div></section>`}
-function presentation(){const c=chapters[index];return `<div class="presentation ${controls?'':'controls-hidden'}">${controls?`<div class="present-top">${logo}<span>THE 2027 STRATEGIC VISION</span><div><button data-action="notes">${notes?'Close notes':'Presenter notes'}</button><button data-action="fullscreen" aria-label="Toggle fullscreen">⛶</button><button data-action="home" aria-label="Exit presentation">✕</button></div></div>`:''}<main>${chapter(c,index)}</main>${controls?`<div class="present-bottom"><button data-action="previous" aria-label="Previous chapter">←</button><button data-action="next" aria-label="Next chapter">→</button><label class="chapter-select"><span>CHAPTER ${pad(index+1)} / 17</span><select aria-label="Jump to chapter">${chapters.map((x,i)=>`<option value="${i}" ${i===index?'selected':''}>${pad(i+1)} — ${x.title}</option>`).join('')}</select></label><div class="progress"><span style="width:${(index+1)/17*100}%"></span></div><button data-action="hide">Hide controls</button></div>`:`<button class="restore" data-action="show">Show controls</button>`}${notes?`<aside class="notes"><button data-action="notes" aria-label="Close presenter notes">✕</button><span class="overline">PRESENTER NOTES · APPROX. 2 MIN</span><h3>${c.title}</h3><p>${c.notes}</p><p><strong>Key message:</strong> ${c.body}</p><p><strong>Practical context:</strong> ${c.detail}</p><div class="notes-next">UP NEXT <strong>${chapters[index+1]?.title||'End of presentation'}</strong></div><span id="timer"></span></aside>`:''}</div>`}
-function explore(){return `${header()}<div class="explore-head"><div class="eyebrow"><span></span> THE 2027 STRATEGIC VISION</div><h1>The story<br><em>of what’s next.</em></h1><p>One shared direction. Seventeen chapters. A future we build together.</p><a href="#chapter-1">BEGIN EXPLORING ↓</a></div><div class="explore-nav"><span>THE CHAPTERS</span><select aria-label="Jump to chapter in explore mode"><option value="">Jump to a chapter</option>${chapters.map((c,i)=>`<option value="${i+1}">${pad(i+1)} — ${c.title}</option>`).join('')}</select><button data-action="present">Open presentation ↗</button></div><main>${chapters.map((c,i)=>chapter(c,i,true)).join('')}</main><footer><span>© PROACT PARTNERSHIP</span><span>ONE PROACT. A NEW CHAPTER. 2027.</span><button data-action="home">BACK TO THE BEGINNING ↑</button></footer>`}
-function render(){app.innerHTML=mode==='home'?home():mode==='present'?presentation():explore();if(notes)updateTimer()}
-function navigate(n){index=Math.max(0,Math.min(chapters.length-1,n));render()}
-app.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;const a=el.dataset.action;if(el.dataset.chapter!==undefined){index=+el.dataset.chapter;mode='present';render();return}if(el.dataset.pillar!==undefined){selectedPillar=+el.dataset.pillar;rerenderInteraction(el);return}if(el.dataset.quarter!==undefined){selectedQuarter=+el.dataset.quarter;rerenderInteraction(el);return}if(el.dataset.journey!==undefined){selectedJourney=+el.dataset.journey;rerenderInteraction(el);return}if(a==='home'){mode='home';notes=false;render();scrollTo(0,0)}if(a==='present'){mode='present';index=0;started=Date.now();render();scrollTo(0,0)}if(a==='explore'){mode='explore';notes=false;render();scrollTo(0,0)}if(a==='next')navigate(index+1);if(a==='previous')navigate(index-1);if(a==='notes'){notes=!notes;render()}if(a==='hide'){controls=false;notes=false;render()}if(a==='show'){controls=true;render()}if(a==='fullscreen'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}});
-function rerenderInteraction(el){if(mode==='present'){render();return}const section=el.closest('.story-section');const i=+section.id.split('-')[1]-1;section.outerHTML=chapter(chapters[i],i,true)}
-app.addEventListener('change',e=>{if(e.target.closest('.chapter-select'))navigate(+e.target.value);else if(e.target.closest('.explore-nav')&&e.target.value)document.querySelector('#chapter-'+e.target.value)?.scrollIntoView({behavior:'smooth'})});
-window.addEventListener('keydown',e=>{if(mode!=='present'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.target.tagName==='BUTTON')return;if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault();navigate(index+1)}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();navigate(index-1)}if(e.key==='Escape'&&notes){notes=false;render()} });
-let touchX=0;app.addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});app.addEventListener('touchend',e=>{if(mode!=='present'||Math.abs(e.changedTouches[0].screenX-touchX)<70)return;navigate(index+(e.changedTouches[0].screenX<touchX?1:-1))},{passive:true});
-function updateTimer(){const t=document.querySelector('#timer');if(t){let s=Math.floor((Date.now()-started)/1000);t.textContent=`ELAPSED ${pad(Math.floor(s/60))}:${pad(s%60)}`}}setInterval(updateTimer,1000);render();
+import {
+  chapters,
+  clientTiers,
+  deliveryMethod,
+  diamond,
+  events,
+  journey,
+  methodology,
+  metrics,
+  partners,
+  pillars,
+  proactPrinciples,
+  roadmap,
+  samKeynote,
+  serviceAreas,
+  vision,
+} from './content.js';
+
+const app = document.querySelector('#app');
+const count = chapters.length;
+const pad = (n) => String(n).padStart(2, '0');
+const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const logo =
+  '<span class="brand"><img src="assets/proact-logo.png" alt="ProACT Partnership" width="600" height="155"></span>';
+const arrow = '<span aria-hidden="true">↗</span>';
+const frontier = {
+  partners: { items: partners, caption: 'Overseas partnerships' },
+  events: { items: events, caption: 'ProACT Events objectives' },
+  methodology: { items: methodology, caption: 'The ProACT Way methodology', services: serviceAreas },
+  diamond: { items: diamond, caption: 'Proposed Diamond client service', tiers: clientTiers },
+};
+const selected = new Map();
+let mode = 'home';
+let index = 0;
+let controls = true;
+let notes = false;
+let started = Date.now();
+
+function header() {
+  return `<header class="topbar"><button class="brand-button" data-action="home" aria-label="Go to the home page">${logo}</button>
+    <nav aria-label="Main navigation">
+      <button data-action="explore" ${mode === 'explore' ? 'aria-current="page"' : ''}>Explore the vision</button>
+      <button class="nav-present" data-action="present">Presentation mode ${arrow}</button>
+    </nav></header>`;
+}
+
+function footer() {
+  return `<footer><span>© PROACT PARTNERSHIP</span><span>INTERNAL STRATEGIC VISION · ${vision.year}</span>
+    <button data-action="home">BACK TO THE BEGINNING <span aria-hidden="true">↑</span></button></footer>`;
+}
+
+function home() {
+  const chapterLinks = Object.keys(frontier)
+    .map((kind) => {
+      const chapterIndex = chapters.findIndex((chapter) => chapter.kind === kind);
+      return `<button data-chapter="${chapterIndex}"><strong>${chapters[chapterIndex].title}</strong>${arrow}</button>`;
+    })
+    .join('');
+  return `${header()}<main>
+    <section class="hero">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> THE ${vision.year} STRATEGIC VISION</div>
+        <h1>${vision.title}<span>.</span></h1>
+        <p class="hero-theme">${vision.theme}</p>
+        <p class="hero-intro">${vision.introduction}</p>
+        <div class="hero-actions">
+          <button class="button primary" data-action="present">Begin the presentation ${arrow}</button>
+          <button class="text-link" data-action="explore">Explore the vision <span aria-hidden="true">↓</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="intro">
+      <div class="eyebrow"><span></span> OUR AMBITION</div>
+      <h2>The first call<br><em>when life crosses borders.</em></h2>
+      <p>${vision.statement}</p>
+    </section>
+    <section class="chapter-preview" aria-labelledby="strategy-anchors">
+      <h2 id="strategy-anchors">How we’ll get there</h2>
+      <div class="preview-grid">${chapterLinks}</div>
+    </section>
+  </main>${footer()}`;
+}
+
+function selectionButtons(key, labels) {
+  const activeIndex = selected.get(key) ?? 0;
+  return labels
+    .map(
+      (label, i) =>
+        `<button type="button" data-selection="${key}" data-option="${i}" aria-pressed="${i === activeIndex}">${label}</button>`,
+    )
+    .join('');
+}
+
+function detailPanel(label, description, example = '') {
+  return `<div class="selection" aria-live="polite"><h3>${label}</h3><p>${description}</p>
+    ${example ? `<p><strong>In practice.</strong> ${example}</p>` : ''}</div>`;
+}
+
+function commitments(items, label) {
+  return `<ul class="commitments" aria-label="${label}">${items
+    .map(({ title, description }) => `<li><h3>${title}</h3><p>${description}</p></li>`)
+    .join('')}</ul>`;
+}
+
+function keynoteQuote(kind, exploreMode) {
+  const quote = samKeynote[kind];
+  if (!quote?.line) return '';
+  const attribution = exploreMode ? `<a href="${quote.source}">ProACT Sam Says</a>` : 'ProACT Sam Says';
+  return `<figure class="keynote-quote"><blockquote cite="${quote.source}">${escape(quote.line)}</blockquote><figcaption>${attribution}</figcaption></figure>`;
+}
+
+function keynoteRemarks(kind) {
+  const keynote = samKeynote[kind];
+  if (!keynote) return '';
+  return `<section class="keynote-remarks" aria-label="Suggested words for Sam">
+    <h4>Suggested words for Sam</h4>
+    ${keynote.remarks.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}
+    ${keynote.cue ? `<p class="stage-cue"><strong>Delivery cue.</strong> ${escape(keynote.cue)}</p>` : ''}
+  </section>`;
+}
+
+function chapterFeature(kind) {
+  const activeIndex = selected.get(kind) ?? 0;
+  const feature = frontier[kind];
+  if (feature) {
+    const { items, caption, services, tiers } = feature;
+    const active = items[activeIndex];
+    return `<div class="interactive feature" data-feature="${kind}">
+      ${tiers ? `<ul class="client-tiers" aria-label="Proposed client tiers">${tiers.map((tier) => `<li>${tier}</li>`).join('')}</ul>` : ''}
+      <div class="feature-tabs" role="group" aria-label="${caption}">${selectionButtons(
+        kind,
+        items.map((item) => item.label),
+      )}</div>
+      ${detailPanel(active.title, active.description)}
+      ${services ? `<ul class="service-areas" aria-label="Service areas">${services.map((service) => `<li>${service}</li>`).join('')}</ul>` : ''}
+    </div>`;
+  }
+  switch (kind) {
+    case 'mission':
+      return commitments(deliveryMethod, 'How we deliver the ProACT mission');
+    case 'standards':
+      return commitments(proactPrinciples, 'The ProACT Way principles');
+    case 'pillars': {
+      const [label, description, example] = pillars[activeIndex];
+      return `<div class="interactive pillars" data-feature="${kind}"><div class="pillar-list" role="group" aria-label="Strategic pillars">${selectionButtons(
+        kind,
+        pillars.map((pillar) => pillar[0]),
+      )}</div>${detailPanel(label, description, example)}</div>`;
+    }
+    case 'roadmap': {
+      const [quarter, title, priorities] = roadmap[activeIndex];
+      return `<div class="interactive roadmap" data-feature="${kind}"><div class="quarter-tabs" role="group" aria-label="Roadmap quarters">${selectionButtons(
+        kind,
+        roadmap.map((row) => row[0]),
+      )}</div>
+        <div class="quarter-content" aria-live="polite"><span class="overline">PROPOSED · ${quarter} ${vision.year}</span><h3>${title}</h3><ul>${priorities.map((item) => `<li>${item}</li>`).join('')}</ul></div></div>`;
+    }
+    case 'journey':
+      return `<div class="journey" data-feature="${kind}"><div class="journey-track" role="group" aria-label="Client journey stages">${selectionButtons(
+        kind,
+        journey.map(
+          (stage, i) => `<span class="sr-only">${stage}</span><span aria-hidden="true">${pad(i + 1)}</span>`,
+        ),
+      )}</div><p aria-live="polite">${journey[activeIndex]}</p></div>`;
+    case 'metrics':
+      return `<ul class="metrics">${metrics.map((metric) => `<li>${metric.name}</li>`).join('')}</ul>`;
+    case 'formula':
+      return '<div class="formula">Expertise <i>+</i> People <i>+</i> Relationships <i>+</i> Technology <i>+</i> Commercial Focus</div>';
+    case 'vision':
+      return '<div class="concepts"><span>PROACT EXPATRIATE ADVICE</span><span>LOCAL SPECIALISTS</span><span>RECIPROCAL REFERRALS</span></div>';
+    case 'together':
+      return '<div class="connected" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><b>ONE PROACT</b></div>';
+    case 'digital':
+      return '<div class="comparison"><div><small>DISCONNECTED PROCESS</small><p>Repeat the same updates. Search several places for the latest information.</p></div><span aria-hidden="true">→</span><div><small>SHARED WORKFLOW</small><p>Find the status and next action in one place. Spend more time with clients.</p></div></div>';
+    case 'closing':
+      return `<div class="concepts closing-signoff"><span>One ProACT.</span><span>${vision.title}.</span><span>${vision.year}.</span></div>`;
+    default:
+      return '';
+  }
+}
+
+function chapter(scene, chapterIndex, exploreMode = false) {
+  const heading = escape(scene.headline).replaceAll('\n', '<br>');
+  return `<section class="story-section kind-${scene.kind} ${exploreMode ? 'explore-section' : ''}" id="chapter-${chapterIndex + 1}" aria-labelledby="scene-${chapterIndex + 1}">
+    <div class="story-meta"><span>${pad(chapterIndex + 1)} / ${count}</span><span>${scene.kicker}</span><span>${scene.status.toUpperCase()}</span></div>
+    <div class="story-main"><div class="story-index">${pad(chapterIndex + 1)} <span>${scene.title.toUpperCase()}</span></div>
+      <h2 id="scene-${chapterIndex + 1}" tabindex="-1">${heading}</h2><p class="story-lead">${scene.body}</p>
+      ${chapterFeature(scene.kind)}
+      ${keynoteQuote(scene.kind, exploreMode)}
+      ${exploreMode ? `<details><summary>Explore this chapter</summary><p>${scene.detail}</p></details>` : ''}
+    </div><div class="story-end"><span>ONE PROACT. ${vision.title.toUpperCase()}.</span><span>${vision.year}</span></div>
+  </section>`;
+}
+
+function chapterOptions() {
+  return chapters
+    .map(
+      (scene, i) =>
+        `<option value="${i}" ${mode === 'present' && i === index ? 'selected' : ''}>${pad(i + 1)} — ${scene.title}</option>`,
+    )
+    .join('');
+}
+
+function presentation() {
+  const scene = chapters[index];
+  return `<div class="presentation ${controls ? '' : 'controls-hidden'}">
+    ${
+      controls
+        ? `<div class="present-top">${logo}<div>
+      <button data-action="notes" aria-expanded="${notes}">Presenter notes</button><button data-action="fullscreen" aria-label="Toggle fullscreen">⛶</button><button data-action="home" aria-label="Exit presentation">✕</button>
+    </div></div>`
+        : ''
+    }
+    <main>${chapter(scene, index)}</main>
+    ${
+      controls
+        ? `<div class="present-bottom"><button data-action="previous" aria-label="Previous chapter" ${index === 0 ? 'disabled' : ''}>←</button><button data-action="next" aria-label="Next chapter" ${index === count - 1 ? 'disabled' : ''}>→</button>
+      <label class="chapter-select"><span>${pad(index + 1)} / ${count}</span><select aria-label="Jump to chapter">${chapterOptions()}</select></label>
+      <div class="progress" role="progressbar" aria-label="Presentation progress" aria-valuenow="${index + 1}" aria-valuemax="${count}" aria-valuemin="0"><span style="width:${((index + 1) / count) * 100}%"></span></div><button data-action="hide">Hide controls</button></div>`
+        : '<button class="restore" data-action="show">Show controls</button>'
+    }
+    ${
+      notes
+        ? `<aside class="notes" aria-label="Presenter notes"><button data-action="notes" aria-label="Close presenter notes">✕</button>
+      <span class="overline">PRESENTER NOTES · APPROX. ${scene.minutes} MIN</span><h3>${scene.title}</h3>${keynoteRemarks(scene.kind)}<p>${scene.notes}</p><p><strong>Key message.</strong> ${scene.body}</p><p><strong>Practical context.</strong> ${scene.detail}</p>
+      <div class="notes-next">UP NEXT <strong>${chapters[index + 1]?.title ?? 'End of presentation'}</strong></div><span id="timer"></span></aside>`
+        : ''
+    }
+    </div>`;
+}
+
+function explore() {
+  return `${header()}<main><div class="explore-head"><div class="eyebrow"><span></span> THE ${vision.year} STRATEGIC VISION</div>
+     <h1>${vision.title}<span>.</span></h1><p class="hero-theme">${vision.theme}</p><p>${vision.introduction}</p>
+    </div><div class="explore-nav"><label for="explore-chapters">EXPLORE THE STRATEGY</label>
+      <select id="explore-chapters" aria-label="Jump to chapter in explore mode"><option value="">Jump to a chapter</option>${chapterOptions()}</select><button data-action="present">Open presentation ${arrow}</button></div>
+    ${chapters.map((scene, i) => chapter(scene, i, true)).join('')}</main>${footer()}`;
+}
+
+function render(focusSelector) {
+  app.innerHTML = mode === 'home' ? home() : mode === 'present' ? presentation() : explore();
+  if (focusSelector) app.querySelector(focusSelector)?.focus({ preventScroll: true });
+  if (notes) updateTimer();
+}
+
+function navigate(nextIndex, focusSelector = '.story-main h2') {
+  const next = Math.max(0, Math.min(count - 1, nextIndex));
+  if (next === index) return;
+  index = next;
+  render(focusSelector);
+}
+
+function goToExploreChapter(chapterIndex) {
+  const section = app.querySelector(`#chapter-${chapterIndex + 1}`);
+  section?.querySelector('h2')?.focus({ preventScroll: true });
+  section?.scrollIntoView();
+  const select = app.querySelector('#explore-chapters');
+  if (select) select.value = chapterIndex;
+}
+
+app.addEventListener('click', async (event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const { action, chapter: chapterIndex, selection, option } = button.dataset;
+  if (selection !== undefined) {
+    selected.set(selection, Number(option));
+    const feature = button.closest('[data-feature]');
+    const container = feature.parentElement;
+    feature.outerHTML = chapterFeature(selection);
+    container
+      .querySelector(`[data-selection="${selection}"][data-option="${option}"]`)
+      ?.focus({ preventScroll: true });
+    return;
+  }
+  if (chapterIndex !== undefined) {
+    mode = 'explore';
+    render();
+    goToExploreChapter(Number(chapterIndex));
+    return;
+  }
+  switch (action) {
+    case 'home':
+    case 'present':
+    case 'explore':
+      if (mode === 'present' && document.fullscreenElement) await document.exitFullscreen();
+      mode = action;
+      notes = false;
+      if (mode === 'present') {
+        index = 0;
+        controls = true;
+        started = Date.now();
+      }
+      render(mode === 'present' ? '.story-main h2' : undefined);
+      window.scrollTo(0, 0);
+      break;
+    case 'next':
+      navigate(index + 1);
+      break;
+    case 'previous':
+      navigate(index - 1);
+      break;
+    case 'notes':
+      notes = !notes;
+      render(notes ? '.notes button' : '[data-action="notes"]');
+      break;
+    case 'hide':
+      controls = false;
+      notes = false;
+      render('.restore');
+      break;
+    case 'show':
+      controls = true;
+      render('.story-main h2');
+      break;
+    case 'fullscreen':
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen?.();
+      } catch (error) {
+        console.warn('Fullscreen is unavailable:', error.message);
+      }
+      break;
+  }
+});
+
+app.addEventListener('change', (event) => {
+  if (event.target.closest('.chapter-select')) navigate(Number(event.target.value), '.chapter-select select');
+  if (event.target.id === 'explore-chapters' && event.target.value)
+    goToExploreChapter(Number(event.target.value));
+});
+
+window.addEventListener('keydown', (event) => {
+  if (mode !== 'present') return;
+  if (event.key === 'Escape' && notes) {
+    notes = false;
+    render('[data-action="notes"]');
+    return;
+  }
+  if (
+    event.target.closest?.('select, input, textarea, .notes') ||
+    (event.key === ' ' && event.target.matches?.('button'))
+  )
+    return;
+  if (['ArrowRight', 'ArrowDown', ' '].includes(event.key)) {
+    event.preventDefault();
+    navigate(index + 1);
+  }
+  if (['ArrowLeft', 'ArrowUp'].includes(event.key)) {
+    event.preventDefault();
+    navigate(index - 1);
+  }
+});
+
+let touchStart;
+app.addEventListener(
+  'touchstart',
+  (event) => {
+    touchStart = event.changedTouches[0];
+  },
+  { passive: true },
+);
+app.addEventListener(
+  'touchend',
+  (event) => {
+    if (mode !== 'present' || !touchStart || event.target.closest('.notes, button, select')) return;
+    const touchEnd = event.changedTouches[0];
+    const dx = touchEnd.screenX - touchStart.screenX;
+    const dy = touchEnd.screenY - touchStart.screenY;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) navigate(index + (dx < 0 ? 1 : -1));
+  },
+  { passive: true },
+);
+
+function updateTimer() {
+  const timer = app.querySelector('#timer');
+  if (!timer) return;
+  const seconds = Math.floor((Date.now() - started) / 1000);
+  timer.textContent = `ELAPSED ${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
+}
+
+setInterval(updateTimer, 1000);
+render();

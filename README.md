@@ -1,22 +1,21 @@
-# One ProACT. A New Chapter.
+# A New Frontier. Living & working abroad.
 
-A standalone, internal strategic vision experience. It has no backend, build step, paid services or package installation.
+ProACT Partnership’s internal 2027 strategy website. The site uses static HTML, CSS and JavaScript without a build step or backend.
 
 ## Run locally
 
-From this directory run `python3 -m http.server 4173`, then open `http://localhost:4173`. A local web server is required for JavaScript modules; opening the HTML file directly may not work.
+From this directory run `python3 -m http.server 4173 --bind 127.0.0.1` and open `http://127.0.0.1:4173/`. Serve the files over HTTP so the browser can load the JavaScript modules.
 
 ## Present and explore
 
-Choose **Presentation mode** for a full-screen scene-by-scene experience. Use the arrow keys, space bar, swipe gestures, on-screen arrows or chapter selector to navigate. Presenter notes include talking points, context, the next chapter and elapsed time. Each chapter is budgeted at approximately two minutes, for a 34-minute presentation. Fullscreen and hiding controls are optional. **Explore the vision** opens the same content as a scrollable story with expandable detail.
+Use **Presentation mode** to walk through the 21 chapters. Navigate with arrow keys, space, swipe, the on-screen controls or the chapter selector. Presenter notes include speaking prompts, estimated time, the next chapter and an elapsed timer. **Explore the vision** opens the same chapters with expandable detail. The home page links directly to the overseas partner network, ProACT Events, the ProACT Way and Diamond Clients.
+
+For rehearsal, open **Presenter notes** to read the suggested opening, key transitions and close in Sam’s voice. The notes distinguish suggested remarks from the sourced ProACT Sam Says lines shown in the presentation.
 
 ## Update content
 
-Edit `content.js`: the `chapters`, `pillars`, `roadmap`, `metrics` and `journey` exports are the shared content source. Each chapter has a `status` field (currently `proposed`), and each metric has a nullable `value` for future approved data. Update both the data and its display when approved figures are ready; no numbers are currently displayed. Roadmap priorities are proposed and subject to leadership approval. The logo and skyline image are local assets. The optional web fonts fall back to local serif and sans-serif fonts if unavailable.
+`content.js` contains the vision, chapter text, presenter notes, strategy and interactive material. Edit the shared data there to update both modes. Chapter statuses, roadmap priorities and client tiers are proposed. Specific countries, seminar dates and launch arrangements can be added when agreed.
 
 ## Deployment
 
-Serve these static files behind your organisation's authenticated access control. This site contains internal strategic material and has no authentication of its own; do not deploy it publicly. A future strategy hub can add structured updates alongside the existing content model without introducing a backend for this release.
-# proact-2027
-# proact-2027
-# proact-2027
+Serve the static files behind the organisation’s authenticated access control. This site contains internal strategy and has no authentication of its own. Publish the directory containing `index.html` as the site root.
