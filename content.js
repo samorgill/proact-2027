@@ -153,19 +153,19 @@ export const globalGrowth = [
 
 export const dataOpportunities = [
   {
-    title: 'See the full client picture',
+    title: 'Better for clients and colleagues',
     description:
-      'Bring client details, advice, documents and the next action into one shared record, so colleagues can pick up a case with the right context.',
+      'Bring client details, advice, documents and next steps into a shared digital record. Spend less time chasing information and give clients a more joined-up service.',
   },
   {
-    title: 'Make better decisions',
+    title: 'Make decisions with confidence',
     description:
-      'See where enquiries come from, which services clients need and where work is waiting. Use that evidence to decide what to improve and where to grow.',
+      'See where enquiries come from, which services clients need and where work is waiting. Use the evidence to improve service, plan resources and spot opportunities for growth.',
   },
   {
-    title: 'Work across borders',
+    title: 'Build a business that can grow',
     description:
-      'Give authorised colleagues and partners the information they need for their part of a case, with clear ownership and a consistent client experience.',
+      'Give authorised colleagues and partners the information they need to work together across borders, with clear ownership and a consistent client experience.',
   },
 ];
 
@@ -303,9 +303,10 @@ export const samKeynote = {
   },
   data: {
     remarks: [
-      'Imagine a client calls from Cyprus and a colleague in the UK needs to help. They can see what we’ve agreed, who’s doing the work and what the client is waiting for. We stop asking the same questions and start moving the case forward.',
-      'Now imagine we can see those patterns across the business. We can see which seminars lead to enquiries, where clients need advice and which partners are helping. That gives us a better basis for deciding where to grow.',
-      'We’ll only get there if each of us records information consistently and checks it is right. We’ll share it with people who need it to do their work and keep a person responsible for each decision.',
+      'We’re moving towards a data-driven ProACT. That means making decisions using the information we collect as well as the experience and judgement of our people.',
+      'Imagine a client calls from Cyprus and a colleague in the UK needs to help. With a shared digital record, they can see what we’ve agreed, who’s doing the work and what happens next. We spend less time chasing information and give the client a better experience.',
+      'Across the business, we can learn which services people need, where enquiries come from and which seminars and partnerships lead to work. That helps us plan our team, improve how we work and choose where to grow.',
+      'We’ll get there together by keeping records accurate and up to date, sharing information with the right people and taking responsibility for the decisions we make.',
     ],
     cue: 'Ask the room which piece of information they most often have to chase. Use their answer to introduce the proposed pilot.',
   },
@@ -675,11 +676,11 @@ export const chapters = [
     2,
   ),
   make(
-    'One Shared Picture',
-    'Know the client. Know what happens next.',
-    'Bring our client information together, so people across ProACT can find the context they need and make better decisions.',
-    'A shared record should include the client reference, circumstances, services, documents, case owner and next action. Pilot it with a small group, agree who keeps each part accurate and give colleagues and partners access according to their role. Track permission to share and use approved systems. Bring data together through connected systems where appropriate, with a clear source for each key field.',
-    'Show the client moving from a Cyprus adviser to a UK colleague and then to a local partner. Explain what each person needs to see, who updates the record and how that helps the client avoid repeating their story.',
+    'A Data-Driven ProACT',
+    'Better information. Better decisions. Better service.',
+    'We’re moving towards shared digital records that help our people work together, understand our clients and grow with confidence.',
+    'Centralised digital records can give us a reliable view of client circumstances, services, documents, case ownership and next actions. Connected information can reduce duplicated work, improve handovers and show where demand, delays and opportunities are emerging. Start with a small pilot, agree who keeps each part accurate and give colleagues and partners access according to their role. Track permission to share and use approved systems, with a clear source for each key field.',
+    'Explain that being data-driven supports the judgement of our people. Show a client moving from a Cyprus adviser to a UK colleague and then a local partner; describe how shared records improve the handover and how patterns across many cases can guide decisions about capacity and growth.',
     'data',
     2,
   ),
