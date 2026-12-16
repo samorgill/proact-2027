@@ -13,9 +13,9 @@ export const vision = {
 export const origin = {
   headline: 'It began with a move to Cyprus.',
   beginning:
-    'With family already living in Cyprus, Sam moved there in 1999 and began working as an expatriate adviser in Limassol.',
+    'Sam’s mum retired to Cyprus in the early 1990s. Sam followed in 1999 and began working as an expatriate adviser in Limassol.',
   turningPoint:
-    'His experience advising expatriates, including through a difficult period when his employer collapsed, showed him the value of dependable support. He went on to establish ProACT Partnership in Pafos.',
+    'Seeing expatriates being taken advantage of, Sam wanted to offer people a better way. He established ProACT Partnership in Pafos to give families and businesses advice and support they could trust.',
   today:
     'People still come to us with decisions that affect their families, their savings and where they’ll live. We can help by listening carefully, explaining what we know and following up when we say we will.',
 };
@@ -265,7 +265,7 @@ export const samKeynote = {
     line: 'Thoughts Beget Actions',
     source: samSaysSource,
     remarks: [
-      'I moved to Cyprus in 1999, where I worked as an expatriate adviser in Limassol.',
+      'My mum retired to Cyprus in the early 1990s. I followed in 1999 and worked as an expatriate adviser in Limassol.',
       'Working with people making a life abroad showed me how much good advice and dependable support matter.',
     ],
     cue: 'Let the room picture the move to Cyprus. Then go to How ProACT Began.',
@@ -274,8 +274,8 @@ export const samKeynote = {
     line: 'Roots to Grow Wings to Fly',
     source: samSaysSource,
     remarks: [
-      'My experience in the industry showed me how important it is for expatriates to have someone they can rely on.',
-      'That experience strengthened my determination to help. I founded ProACT Partnership in Pafos so people could have someone to turn to, someone who would listen, explain their options and help them find a way forward.',
+      'I saw expatriates being taken advantage of and felt there had to be a better way. People living abroad need someone they can rely on.',
+      'That’s why I founded ProACT Partnership in Pafos: to give people someone to turn to, someone who would listen, explain their options and help them find a way forward.',
     ],
     cue: 'Pause before explaining the purpose that led you to start ProACT.',
   },
