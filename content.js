@@ -3,19 +3,19 @@ export const vision = {
   title: 'A New Frontier',
   theme: 'Living & working abroad.',
   year: 2027,
-  ambition: 'A global expatriate services business.',
+  ambition: 'One ProACT. A presence around the world.',
   statement:
-    'We’re building a worldwide network of trusted partners so more families, founders and businesses can get local advice and the same care from ProACT wherever they live, work or invest.',
+    'Our vision is a global ProACT: trusted partners and ambassadors helping families, founders and businesses live, work and invest abroad — including those relocating to the UK.',
   introduction:
-    'We’ve spent more than two decades helping people live and work abroad. Now we want to reach more of them, starting in Europe and the Middle East.',
+    'For more than two decades, we’ve helped families and businesses live and work abroad. Now we’re reaching out to people relocating around the world, including those moving to the UK.',
 };
 
 export const origin = {
   headline: 'It began with a move to Cyprus.',
   beginning:
-    'Sam’s mum moved to Cyprus in the early 1990s. He followed in 1999 and worked as an adviser in Limassol.',
+    'With family already living in Cyprus, Sam moved there in 1999 and began working as an expatriate adviser in Limassol.',
   turningPoint:
-    'When the company Sam worked for collapsed, his mum and stepdad lost their investments. So did many other expats. Seeing what that meant for families like his own drove Sam to found ProACT Partnership in Pafos.',
+    'His experience advising expatriates, including through a difficult period when his employer collapsed, showed him the value of dependable support. He went on to establish ProACT Partnership in Pafos.',
   today:
     'People still come to us with decisions that affect their families, their savings and where they’ll live. We can help by listening carefully, explaining what we know and following up when we say we will.',
 };
@@ -59,7 +59,7 @@ export const proactHistory = [
     period: 'Today',
     title: 'A family office for expats',
     description:
-      'Clients can come to ProACT for advice on a move, their family or their business. The team brings together tax, accountancy, wills, residency and property support, with a partner programme for work that needs local expertise.',
+      'ProACT brings together advice to help expatriate families protect and plan for their wealth across borders and generations. Tax, wills, residency and property support come together with local expertise from partners.',
     sources: [
       ['ProACT services', 'https://proactpartnership.com/about-us'],
       ['ProACT Partner Programme', 'https://proactpartnership.com/blog/become-a-proact-partner'],
@@ -135,14 +135,14 @@ export const deliveryMethod = [
 
 export const globalGrowth = [
   {
-    title: 'Build a worldwide partner network',
+    title: 'Partners in markets around the world',
     description:
-      'Start in Europe and the Middle East. Add firms in markets where clients need help and agree what work each partner can take on.',
+      'Start in Europe and the Middle East, building relationships with local specialists and firms who can serve clients and grow alongside ProACT.',
   },
   {
-    title: 'Build teams that can serve more clients',
+    title: 'Ambassadors who open doors',
     description:
-      'Strengthen the technical team in Cyprus and give our people and partners shared processes so they can take on more work together.',
+      'Build a community of people who believe in ProACT, introduce us to clients and partners, and help us become known in the places they call home.',
   },
   {
     title: 'Keep one standard of service',
@@ -265,8 +265,8 @@ export const samKeynote = {
     line: 'Thoughts Beget Actions',
     source: samSaysSource,
     remarks: [
-      'My mum moved to Cyprus first, in the early nineties. I followed her in 1999 and worked as an adviser in Limassol.',
-      'So when people ask me how ProACT started, I think first about my family and our own move abroad. What happened next gave me a reason to start something of my own.',
+      'I moved to Cyprus in 1999, where I worked as an expatriate adviser in Limassol.',
+      'Working with people making a life abroad showed me how much good advice and dependable support matter.',
     ],
     cue: 'Let the room picture the move to Cyprus. Then go to How ProACT Began.',
   },
@@ -274,10 +274,10 @@ export const samKeynote = {
     line: 'Roots to Grow Wings to Fly',
     source: samSaysSource,
     remarks: [
-      'Then the company I worked for collapsed. My mum and stepdad lost their investments. So did many other people who’d moved abroad.',
-      'That’s why I founded ProACT Partnership in Pafos. I wanted families like mine to have someone they could turn to, who would listen, explain their options and help them work out what to do next.',
+      'My experience in the industry showed me how important it is for expatriates to have someone they can rely on.',
+      'That experience strengthened my determination to help. I founded ProACT Partnership in Pafos so people could have someone to turn to, someone who would listen, explain their options and help them find a way forward.',
     ],
-    cue: 'Pause after mentioning the losses. Then tell the room why you started ProACT.',
+    cue: 'Pause before explaining the purpose that led you to start ProACT.',
   },
   history: {
     remarks: [
@@ -394,13 +394,13 @@ export const samKeynote = {
   scale: {
     remarks: [
       'Picture a family leaving Britain for Cyprus while their business starts selling in the Middle East. They can call one person at ProACT. That person brings in the right partners, explains who’s doing what and stays with the family until they have their answers.',
-      'To offer that to more families, we need partners who know their markets, teams that can do the work and a way of working we can all share. We start in Europe and the Middle East and grow into other markets as we find people we trust.',
+      'Imagine trusted ProACT partners in the places our clients live and work, and ambassadors introducing us to the communities they know. Our ambition reaches from the UK and Europe to the Middle East, Asia, the Americas, Australia and Africa. Helping people relocate to the UK is an important opportunity for us. We start with our priority regions and grow as we find the right people.',
     ],
   },
   closing: {
     remarks: [
-      'I started ProACT in Pafos because I wanted my mum and stepdad to have someone they could turn to. I want a family or a founder making a move anywhere in the world to be able to turn to us in the same way.',
-      'We can build that together. If you’re new, start by listening to the next client. If you’ve done this for years, show someone else what you’ve learned. With partners around the world, that’s how we’ll build a global expatriate services business that can help many more people.',
+      'I started ProACT in Pafos to help people living and working abroad find advice and support they could rely on. Today, I want us to bring that same commitment to more people around the world.',
+      'Now let’s take that same purpose around the world. Let’s build a global ProACT with partners who bring local knowledge, ambassadors who open doors and a team that cares about every client. From Pafos to the world, we can build it together — one relationship, one client and one opportunity at a time.',
     ],
     cue: 'Pause after the last sentence and leave the vision on screen.',
   },
@@ -450,7 +450,7 @@ export const events = [
 
 export const methodology = [
   {
-    label: 'Advise',
+    label: 'Advice',
     title: 'Explain the choices and next steps.',
     description:
       'Agree the scope, identify the questions that need specialist input and explain the options in plain language.',
@@ -466,6 +466,12 @@ export const methodology = [
     title: 'Complete the agreed follow-through.',
     description:
       'Where in scope, coordinate a return, filing or other agreed action. Confirm what was completed and flag any deadlines or decisions still ahead.',
+  },
+  {
+    label: 'Follow Through',
+    title: 'Stay with the client.',
+    description:
+      'Confirm the next steps, keep in touch and help the client access further support when their needs change.',
   },
   {
     label: 'Working standards',
@@ -555,7 +561,7 @@ export const roadmap = [
     'Integrate and improve',
     [
       'Agree referral and handover standards',
-      'Pilot Advise, Report and Return case templates',
+      'Pilot Advice, Report, Return case templates',
       'Pilot AI drafting on agreed tasks and give advisers time to review the results',
       'Pilot shared client records and consistent partner referral tracking',
       'Plan the first joint seminars',
@@ -637,7 +643,7 @@ export const chapters = [
     `${vision.title}.\n${vision.theme}`,
     vision.introduction,
     origin.beginning,
-    'Start with your mum’s move to Cyprus, then your own move and work in Limassol. Tell the Pafos story on the next slide.',
+    'Introduce your experience as an expatriate adviser in Cyprus. Explain how ProACT began on the next slide.',
     'opening',
   ),
   make(
@@ -685,34 +691,34 @@ export const chapters = [
     2,
   ),
   make(
-    'One ProACT',
-    'One ProACT.',
+    'The ProACT Way',
+    'The ProACT Way.',
     'When a colleague picks up a case, they should know what the client is waiting for and who will do it.',
     'Our identity is not defined by where we work. From an office, remotely, from home or with clients, we belong to the same organisation. We share information, support one another and take collective responsibility for the client experience.',
     'Let each phrase land. Stress that every location and role belongs equally. Give an example of colleagues sharing knowledge to help a client. Transition to the tools that support collaboration.',
     'together',
   ),
   make(
-    'Digital by Default. Personal by Design.',
-    'Good information gives us more time for clients.',
-    'Keep case updates and next steps in one place. Use reliable information to spot what needs attention, and try AI for routine drafts with an adviser checking the work.',
+    'The ProACT Process',
+    'The ProACT Process.',
+    'Good information gives us more time for clients. Keep case updates and next steps in one place. Use reliable information to spot what needs attention, and try AI for routine drafts with an adviser checking the work.',
     'Start with a routine message or a checklist built from current sources. Keep client details in approved systems, check each draft and record where it needs correction. Decide whether to expand the trial based on time saved and the quality of the work.',
     'Give an example of a meeting follow-up written from an adviser’s checked notes. Ask how much time it saved and what still needed to be corrected.',
   ),
   make(
-    'Reimagining the Client Experience',
+    'The ProACT Process: Client Journey',
     'Tell the client what happens next.',
     'At each handover, say who’s taking over, what they’ll do and when the client will hear from us.',
-    'From the first enquiry through discovery, recommendations, engagement, service delivery and ongoing support, every handover is an opportunity to build trust and a long-term relationship.',
-    'Walk through the journey and point out that different colleagues contribute at each stage. The client should never have to navigate our internal structure. Transition to growth.',
+    'From the first enquiry through engagement, use Advice, Report, Return to structure delivery. Follow up to help clients move forward, stay in touch and identify further services that meet their needs. A review is a quick question to a colleague to confirm the next step, not a separate event that holds up the work.',
+    'Walk through the journey. Explain Advice, Report, Return as the delivery process, and follow-up as an active next step: help clients sign up, stay in touch and offer relevant further services. A quick colleague check can confirm the next action without creating a separate review event.',
     'journey',
   ),
   make(
     'Growth Through Expertise',
     'Ask clients what’s changed.',
-    'A move, a new business or a change at home can be a reason to get back in touch and offer help.',
-    'Clearer services, structured sales development, client reviews, recurring services, educational resources and stronger marketing help valuable expertise reach the people who need it. Growth means recognising and rewarding that value, never selling unnecessary services.',
-    'Connect commercial growth to genuine client needs. A proactive review can reveal a useful service a client did not know existed. Introduce the seven pillars.',
+    'A move, a new business or a change in family circumstances can be a reason to review how wealth is protected across borders and generations.',
+    'Use Advice, Report, Return consistently across our marketing, and give inheritance tax a higher profile in our client conversations and campaigns. Explain how coordinated planning can address inheritance, capital gains, dividends, income and pensions alongside wills and wider family needs. Advice and outcomes depend on each client’s circumstances and the jurisdictions involved. Clearer services, client reviews and education can help people find the support they need.',
+    'Explain the family office approach: protecting family wealth across borders and generations. Make inheritance tax more visible in marketing, alongside appropriate tax planning for capital gains, dividends, income and pensions. Connect each review to the client’s actual needs and involve the right specialists.',
   ),
   make(
     'Our Overseas Partner Network',
@@ -780,15 +786,15 @@ export const chapters = [
     'Professional in everything we do.',
     'Clients should see our standards in how we communicate, the quality of our work and how we respond when something goes wrong.',
     'We take ownership, work together and put clients first. We communicate early, act on what we learn and take pride in the details. What we learn from one case should make the next case better.',
-    'Use a practical example. If a client receives two conflicting requests for documents, acknowledge the mistake, agree who owns the request and fix the handover so the next client only has to provide the documents once. Then explain how Advise, Report and Return put these standards into practice.',
+    'Use a practical example. If a client receives two conflicting requests for documents, acknowledge the mistake, agree who owns the request and fix the handover so the next client only has to provide the documents once. Then explain how Advice, Report, Return put these standards into practice.',
     'standards',
   ),
   make(
-    'The ProACT Way',
-    'Advise, report and follow through.',
-    'Find out what the client needs, write down what we recommend and do what we agreed.',
+    'ProACT Methodology',
+    'Advice. Report. Return. Follow Through.',
+    'Advice, Report, Return is how we explain our service. Follow Through is how we stay with the client and keep our promises.',
     'ProACT Language gives our team a common way to talk about services, status and next steps. Use a standard subject line, a client reference number and a standard billing process so work can be picked up and followed across teams. Apply the methodology across tax, wills, immigration and residency, property, investment and business, assigning each matter to the appropriate adviser.',
-    'Take a hypothetical tax and residency enquiry through Advise, Report and Return. Show how a standard subject, the client reference number and a clear bill make it easier to coordinate the case. Confirm where a local or appropriately qualified specialist needs to take the lead.',
+    'Take a hypothetical tax and residency enquiry through Advice, Report, Return. Show how a standard subject, the client reference number and a clear bill make it easier to coordinate the case. Confirm where a local or appropriately qualified specialist needs to take the lead.',
     'methodology',
     2,
   ),
@@ -846,9 +852,9 @@ export const chapters = [
   ),
   make(
     'Our Vision',
-    'We want to be the first call when someone moves abroad.',
+    'Wherever life takes you, there is a ProACT connection.',
     vision.statement,
-    'Europe and the Middle East are our priority regions. Agents introduce prospective clients, independent professionals refer work in both directions, and selected partners represent ProACT under our brand. Each relationship helps clients access the right advice across borders.',
+    'Our ambition reaches across the UK, Europe, the Middle East, Asia, the Americas, Australia and Africa. Europe and the Middle East remain priority regions as we build. Ambassadors and agents make introductions, independent professionals refer work both ways, and selected partners represent ProACT under our brand. Helping people relocate to the UK is an important opportunity to grow.',
     'Explain why expatriate advice is the centre of the vision. ProACT brings the whole picture together and local advisers bring the depth clients need in their jurisdiction. Transition to the human purpose behind the work.',
     'vision',
     2,
@@ -863,8 +869,8 @@ export const chapters = [
   ),
   make(
     'ProACT in 2030',
-    'How we’ll serve more clients worldwide.',
-    'By 2030, we want to help clients in more countries and have the people, partners and systems to do the work well.',
+    'A global network. One shared purpose.',
+    'By 2030, our ambition is a growing international community of ProACT partners and ambassadors, supported by the people and systems to serve more clients well.',
     'Grow where the demand and the right partners are there. Before adding a market, agree what we can deliver locally, who will lead each case and how we’ll tell whether the service is working.',
     'Walk through the family’s case from the first call to the handover with a local partner. Show how the same approach helps ProACT serve more people.',
     'scale',
@@ -874,8 +880,8 @@ export const chapters = [
     'The Global Vision',
     vision.ambition,
     vision.statement,
-    'The care Sam wanted for his family in Pafos is what we want people to get from ProACT in every market we serve.',
-    'Return to the story of your family in Pafos, then say what you want the team to build together.',
+    'From Pafos to the world: a commitment to dependable advice, carried forward by our people, partners and ambassadors wherever ProACT grows.',
+    'Return to ProACT’s beginnings in Pafos, then say what you want the team to build together.',
     'closing',
   ),
 ];
@@ -885,7 +891,7 @@ export const journey = [
   ['Discovery', 'Decide what information we need and which advisers should be involved.'],
   ['Recommendations', 'Explain what we recommend, what it covers and what it will cost.'],
   ['Engagement', 'Confirm who will do the work and when the client can expect to hear from us.'],
-  ['Delivery', 'Complete the work, explain the outcome and check for anything still outstanding.'],
+  ['Delivery', 'Advice: explain the options. Report: document findings and agreed actions. Return: complete the agreed filing or other action and confirm the outcome.'],
   ['Support', 'Keep in touch about agreed actions and deadlines.'],
-  ['Review', 'Check what’s changed and ask whether the client needs any further help.'],
+  ['Follow Up', 'Help the client sign up, stay in touch and offer further services where they meet the client’s needs, including repeat work or additional support.'],
 ];
